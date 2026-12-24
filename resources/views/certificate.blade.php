@@ -1,0 +1,1 @@
+<a href="{{ url('download-idcard') }}">Download</a>
