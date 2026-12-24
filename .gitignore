@@ -1,1 +1,39 @@
 
+
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+
+/vendor
+
+.env
+.env.*
+!.env.example
+
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+
+# Laravel cache files
+/bootstrap/cache/*.php
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
