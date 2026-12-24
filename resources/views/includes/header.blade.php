@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </p>
 
         <p class="text-xs font-semibold tracking-wider text-slate-700 lang-transition hide-lang opacity-0" data-lang="en">
-           Dedicated Foundation for Diabetic Patients
+          A Dedicated Foundation for Diabetic Patients
         </p>
 
         <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-green"></span>
