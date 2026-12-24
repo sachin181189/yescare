@@ -859,11 +859,11 @@ document.addEventListener('DOMContentLoaded', function () {
         <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-green"></span>
 
         <p class="text-xs font-semibold tracking-wider text-slate-700 lang-transition" data-lang="hi">
-            मधुमेह रोगी के लिए समर्पित संस्थान
+            मधुमेह रोगी के लिए समर्पित संस्थान |
         </p>
 
         <p class="text-xs font-semibold tracking-wider text-slate-700 lang-transition hide-lang opacity-0" data-lang="en">
-           Dedicated Foundation for Diabetic Patients
+           Dedicated Foundation for Diabetic Patients.
         </p>
 
         <span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-green"></span>
