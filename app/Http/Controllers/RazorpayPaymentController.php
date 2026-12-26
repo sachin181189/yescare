@@ -422,204 +422,112 @@ class RazorpayPaymentController extends Controller
     {
 
         $request->validate([
-
             'phone'=>'required',
-            
             'password'=>'required',
-
             'confirm_password'=>'required',
-
             'fname'=>'required',
-
             'gender'=>'required',
-
             'package'=>'required'
-
         ]);
-
         $data = $request->input();
-
         $email = $data['email'];
-
         $phone = $data['phone'];
-
-        $usercount = User::select()
-
-                ->where('phone', $phone)
-
-                ->count();
-
-
-
-        $usercount1 = User::select()
-
-                ->where('email', $email)
-
-                ->count();
-
-                
+        $usercount = User::select()->where('phone', $phone)->count();
+        $usercount1 = 0;
+        if (!empty($email)) {
+            $usercount1 = User::where('email', $email)->count();
+        }
 
         if($usercount == 1)
-
         {
-
             $res = array('status' => false , 'msg' => 'Mobile already exist !', 'url' => 'members');
-
             echo json_encode($res);
-
         }
-
         elseif($usercount1 == 1)
-
         {
-
             $res = array('status' => false , 'msg' => 'Email already exist !', 'url' => 'members');
-
             echo json_encode($res);
-
         }
-
         else
-
         {
-
                 DB::beginTransaction();
-
                 if($data['password'] == $data['confirm_password'])
-
                 {
-
                     $referred_by = '7355671735';
-
                     $saveuserid = DB::table('users')->insertGetId(
-
                         [
-
                         'fname' => $data['fname'],
-
                         'email' => $data['email'],
-
                         'gender' => $data['gender'],
-
                         'phone' => $data['phone'],
-
                         'parent_referral_code' => $referred_by,
-
                         'referral_code' => $data['phone'],
-
                         'password' => md5($data['password']),
-
                         'status' => 0,
-
                         'user_type' => 3,
-
+                        'address' => $data['address'],
+                        'city' => $data['city'],
+                        'state' => $data['state'],
+                        'flat' => $data['flat'],
+                        'area' => $data['area'],
+                        'landmark' => $data['landmark'],
+                        'zip' => $data['pincode'],
                         'registered_by' => $data['registered_by'],
-
                         'duration_of_diabetes' => $data['duration_of_diabetes']??'',
-
                         'other_medical_conditions' => $data['other_medical_conditions']??'',
-
                         'have_any_allergies' => $data['have_any_allergies']??'',
-
                         'diabetes_type' => $data['diabetes_type']??'',
-
                         'blood_group' => $data['blood_group']??'',
-
                         'emergency_person_name' => $data['emergency_person_name']??'',
-                        
                         'emergency_contact_no' => $data['emergency_contact_no']??''
-
                         ]
 
                     );
-
                 }
-
                 else
-
                 {
-
                     $res = array('status' => false , 'msg' => 'Password not match !', 'url' => 'members');
-
                     echo json_encode($res);
-
                 }
-
                 if($saveuserid)
-
                 {
-
                     $saveuseraddress = DB::table('user_address')->insert(
-
                         [
-
                         'user_id' => $saveuserid,
-
                         'fname' => $data['fname'],
-
                         'email' => $data['email'],
-
                         'phone' => $data['phone'],
-
                         'is_default' => 1
-
                         ]
-
                     );
-
                     if($saveuseraddress)
-
                     {
-
-                        $package_detail = DB::table('members_package')->select('*')->where('status','active')->where('id',$data['package'])->first();
-
+                            $package_detail = DB::table('members_package')->select('*')->where('status','active')->where('id',$data['package'])->first();
                             $duration = $package_detail->duration;
                             $package_price = $package_detail->offer_price;
-
                             $duration_type = $package_detail->duration_type;
-
                             $currentDate = date('Y-m-d');
-
                             $endDate = date(
-
                                 'Y-m-d',
-
                                 strtotime("+$duration $duration_type", strtotime($currentDate))
-
                             );
-
                             $save_member_package = DB::table('purchased_package')->insert(
-
                                 [
-
                                     'user_id' => $saveuserid,
-
                                     'package_id' => $package_detail->id,
-
                                     'payment_method' => $data['payment_method'],
-
                                     'amount' => $package_price,
-
                                     'payment_status' => 'pending',
-
                                     'start_date' => $currentDate,
-
                                     'end_date' => $endDate,
-
                                     'status' => 'inactive',
-
                                     'created_at' => date('Y-m-d H:i:s'),
-
                                     'updated_at' => date('Y-m-d H:i:s')
 
                                 ]
 
                             );
-
-
-
                         if($save_member_package)
-
                         {
                                 $parent_family_array = array(
                                     'name'       => $data['fname'],

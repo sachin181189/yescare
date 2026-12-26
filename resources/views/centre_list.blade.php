@@ -39,16 +39,16 @@
                     <div class="w-14 h-14 rounded-2xl bg-amber-50 text-brand-orange flex items-center justify-center mx-auto mb-3 text-2xl">
                         <i class="fas fa-hospital"></i>
                     </div>
-                    <h2 class="text-xl font-bold text-slate-900" data-lang="hi">अपने क्षेत्र के पिनकोड का उपयोग करके केंद्र खोजें</h2>
-                    <h2 class="text-xl font-bold text-slate-900 hide-lang opacity-0" data-lang="en">Find a centre using your area pincode</h2>
+                    <h2 class="text-xl font-bold text-slate-900" data-lang="hi">अपने क्षेत्र के पिनकोड/शहर का उपयोग करके केंद्र खोजें</h2>
+                    <h2 class="text-xl font-bold text-slate-900 hide-lang opacity-0" data-lang="en">Find a centre using your area pincode/city</h2>
                 </div>
         <div class="overflow-x-auto w-full">
                     <div class="space-y-4">
                         <div class="grid grid-cols-2 sm:grid-cols-1 gap-2">
                             <div>
-                                <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पिनकोड*</label>
-                                <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode</label>
-                                <input type="tel" id="zip" name="zip" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter Pincode/Zip" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                                <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पिनकोड/शहर*</label>
+                                <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode/City</label>
+                                <input type="text" id="search_key" name="search_key" inputmode="numeric" maxlength="10" placeholder="Enter Pincode or city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
                             </div>
                             <div style="margin-top: 13px;">
                                 <button type="button" class="w-full bg-brand-orange text-white font-bold text-base py-4 rounded-full hover:bg-brand-orange-hover shadow-glow-orange hover:scale-[0.99] active:scale-95 transition-all" onclick="show_centre_list();">
@@ -88,15 +88,15 @@
 // });
     function show_centre_list()
     {
-        var zip = $("#zip").val();
-        if(zip == '')
+        var search_key = $("#search_key").val();
+        if(search_key == '')
         {
             return false;
         }
         $.ajax({
             type:'POST',
-            url:"get-centre-by-zip",
-            data: { zip:zip },
+            url:"get-centre-by-searchkey",
+            data: { search_key:search_key },
             headers: {
             'X-CSRF-TOKEN': document
                 .querySelector('meta[name="csrf-token"]')

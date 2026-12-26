@@ -17,6 +17,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use App\Models\User;
+use Illuminate\Support\Facades\Crypt;
 
 class CentreController extends Controller
 {
@@ -30,17 +31,29 @@ class CentreController extends Controller
         $password = $req->input('password');
         $users = DB::table('diagnostic_centre')->select()
                      ->where('email', $email)
+                     ->where('status', 'Active')
+                     ->where('is_verify', 'Verified')
                      ->where('password', md5($password))
                      ->first();
          
         if($users)
         {
-
-            $id = $users->id;
-            $email = $users->email;
-            Session::put('centre_id', $id);
-            Session::put('centre_email', $email);
-            return redirect('centre/dashboard');
+            if($users->status == 'Inactive')
+            {
+                return redirect('yescare-centre')->with('msg', 'User is not active');;
+            }
+            elseif($users->status == 'Pending')
+            {
+                return redirect('yescare-centre')->with('msg', 'User is not verified');;
+            }
+            else
+            {
+                $id = $users->id;
+                $email = $users->email;
+                Session::put('centre_id', $id);
+                Session::put('centre_email', $email);
+                return redirect('centre/dashboard');
+            }
         }
         else
         {
@@ -644,7 +657,7 @@ class CentreController extends Controller
     }
     public function add_centre_member()
     {
-        $member_package = DB::table('members_package')->where('status',1)->get();
+        $member_package = DB::table('members_package')->select('*')->where('status','active')->orderBy('sequence','asc')->get();
         return view('admin/add_centre_member')->with('member_package',$member_package);
     }
     public function centre_member_store(Request $request)
@@ -725,39 +738,29 @@ class CentreController extends Controller
                         [
 
                         'fname' => $data['fname'],
-
                         'email' => $data['email'],
-
                         'gender' => $data['gender'],
-
                         'phone' => $data['phone'],
-
                         'parent_referral_code' => $referred_by,
-
                         'referral_code' => $data['phone'],
-
                         'password' => md5($data['password']),
-
                         'status' => 0,
-
                         'user_type' => 3,
-
                         'centre_id' => Session::get('centre_id'),
-
                         'registered_by' => 0,
-
+                        'address' => $data['address'],
+                        'city' => $data['city'],
+                        'state' => $data['state'],
+                        'flat' => $data['flat'],
+                        'area' => $data['area'],
+                        'landmark' => $data['landmark'],
+                        'zip' => $data['pincode'],
                         'duration_of_diabetes' => $data['duration_of_diabetes']??'',
-
                         'other_medical_conditions' => $data['other_medical_conditions']??'',
-
                         'have_any_allergies' => $data['have_any_allergies']??'',
-
                         'diabetes_type' => $data['diabetes_type']??'',
-
                         'blood_group' => $data['blood_group']??'',
-
                         'emergency_person_name' => $data['emergency_person_name']??'',
-                        
                         'emergency_contact_no' => $data['emergency_contact_no']??''
 
                         ]
@@ -999,5 +1002,74 @@ class CentreController extends Controller
                 DB::rollBack();
             }
         }
+    }
+    public function account()
+    {
+        $centre_id = Session::get('centre_id');
+        $bank = DB::table('centre_bank_details')
+        ->where('centre_id', $centre_id)
+        ->first();
+
+        if ($bank) {
+
+            $bank->account_holder_name = Crypt::decryptString($bank->account_holder_name);
+
+            $bank->bank_name = Crypt::decryptString($bank->bank_name);
+
+            $bank->account_number = Crypt::decryptString($bank->account_number);
+
+            $bank->ifsc_code = Crypt::decryptString($bank->ifsc_code);
+
+            $bank->branch_name = $bank->branch_name
+                ? Crypt::decryptString($bank->branch_name)
+                : null;
+            $bank->upi_id = $bank->upi_id
+                ? Crypt::decryptString($bank->upi_id)
+                : null;
+        }
+        return view('admin/account')->with('bank_details',$bank);
+    }
+    public function save_account_detail(Request $request)
+    {
+        $request->validate([
+        'account_holder_name' => 'required|string|max:255',
+        'bank_name'           => 'required|string|max:255',
+        'account_number'      => 'required|string|max:50',
+        'ifsc_code'           => 'required|string|max:20',
+        'branch_name'         => 'nullable|string|max:255',
+        ]);
+
+        $centre_id = session('centre_id');
+
+        $save = DB::table('centre_bank_details')->updateOrInsert(
+            ['centre_id' => $centre_id],
+            [
+                'account_holder_name' => Crypt::encryptString($request->account_holder_name),
+                'bank_name'           => Crypt::encryptString($request->bank_name),
+                'account_number'      => Crypt::encryptString($request->account_number),
+                'ifsc_code'           => Crypt::encryptString($request->ifsc_code),
+                'branch_name'         => $request->branch_name
+                    ? Crypt::encryptString($request->branch_name)
+                    : null,
+                'upi_id'         => $request->upi_id
+                    ? Crypt::encryptString($request->upi_id)
+                    : null,
+                'status' => 'Active',
+                'updated_at'          => now(),
+                'created_at'          => now(),
+            ]
+        );
+        if($save)
+        {
+            $msg = "Bank detail saved.";
+            $status = true;
+        }
+        else
+        {
+            $msg = "Error in saving details.";
+            $status = false;
+        }
+        $res = array('status' => $status , 'msg' => $msg);
+        echo json_encode($res);
     }
 }

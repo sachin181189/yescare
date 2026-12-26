@@ -177,7 +177,58 @@
             <span data-lang="en" class="hide-lang opacity-0">Add Family Member</span>
         </button>
     </div>
-
+    <div class="space-y-4">
+        <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
+            <span data-lang="hi">पता संबंधी जानकारी (Address Information)</span>
+            <span data-lang="en" class="hide-lang opacity-0">Address Information</span>
+        </h3>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पता*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Address*</label>
+                <textarea name="address" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required></textarea>
+                <p class="help-block text-danger error-address"></p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-1 gap-2">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">फ्लैट/मकान नंबर</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Flat/House No</label>
+                    <input type="text" name="flat" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                    <p class="help-block text-danger error-city"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">क्षेत्र</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Area</label>
+                    <input type="text" name="area" value="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                    <p class="help-block text-danger error-state"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">शहर / ज़िला*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">City*</label>
+                    <input type="text" name="city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
+                    <p class="help-block text-danger error-city"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">राज्य*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">State*</label>
+                    <input type="text" name="state" value="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
+                    <p class="help-block text-danger error-state"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पिनकोड*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode*</label>
+                    <input type="text" name="pincode" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
+                    <p class="help-block text-danger error-pincode"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">लैंडमार्क</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Landmark</label>
+                    <input type="text" name="landmark" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Section 4: Medical Information -->
     <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">

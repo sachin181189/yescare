@@ -166,6 +166,10 @@ $('body').on('click', '#rzp-button1', function(e) {
         'fname',
         'gender',
         'password',
+        'address',
+        'city',
+        'state',
+        'pincode',
         'agree',
         'terms',
         'confirm_password'
@@ -2080,3 +2084,4 @@ $('body').on('click', '#rzp-apply-job', function(e) {
             }
         });
 });
+

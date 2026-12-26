@@ -948,7 +948,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <span data-lang="hi" class="lang-transition">दान करें</span>
                         <span data-lang="en" class="lang-transition hide-lang opacity-0">Donation</span>
                     </a>
-                    <a href="{{ url('diagnostic-centre') }}" class="px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all duration-200 text-slate-700 hover:text-brand-green hover:bg-slate-100/80 font-medium {{ request()->is('diagnostic-centre') ? 'bg-brand-green text-white shadow-sm font-bold' : '' }}">
+                    <a href="{{ url('tieup-centre') }}" class="px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all duration-200 text-slate-700 hover:text-brand-green hover:bg-slate-100/80 font-medium {{ request()->is('tieup-centre') ? 'bg-brand-green text-white shadow-sm font-bold' : '' }}">
                         <span data-lang="hi" class="lang-transition">सहयोगी केंद्र</span>
                         <span data-lang="en" class="lang-transition hide-lang opacity-0">Tie-Up Centres</span>
                     </a>
@@ -1090,7 +1090,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <span data-lang="hi">दान करें</span>
                 <span data-lang="en" class="hide-lang opacity-0">Donation</span>
             </a>
-            <a href="{{ url('diagnostic-centre') }}" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-green-light hover:text-brand-green {{ request()->is('diagnostic-centre') ? 'bg-brand-green text-white shadow-sm font-bold' : '' }}">
+            <a href="{{ url('tieup-centre') }}" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-brand-green-light hover:text-brand-green {{ request()->is('tieup-centre') ? 'bg-brand-green text-white shadow-sm font-bold' : '' }}">
                 <span data-lang="hi">सहयोगी केंद्र</span>
                 <span data-lang="en" class="hide-lang opacity-0">Tie-Up Centres</span>
             </a>

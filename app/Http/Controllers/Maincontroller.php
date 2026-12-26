@@ -1201,7 +1201,7 @@ class Maincontroller extends Controller
             ->get();
         return $centre_list;
     }
-    public function diagnostic_centre_list(Request $request)
+    public function tieup_centre_list(Request $request)
     {
         $centre_list = DB::table('diagnostic_centre')->select()
         ->get();
@@ -1279,6 +1279,7 @@ class Maincontroller extends Controller
                     if($savecentre)
                     {
                         $centreData = [
+                            'id' => base64_encode($savecentre),
                             'centre_name' => $data['centre_name'],
                             'centre_code' => $data['centre_code'],
                             'email' => $data['email'],
@@ -1293,13 +1294,14 @@ class Maincontroller extends Controller
                                 $data['pincode'] ?? '',
                             ], fn($value) => !is_null($value) && $value !== '')),
                             'collection_charge' => $data['collection_charge'],
-                            'status' => 'Active',
+                            'status' => 'Inactive',
+                            'is_verify' => 'Pending',
                             'type' => $data['centre_type'],
                             'service_type' => $data['service_type'],
                         ];
-                        $this->send_email($centreData,'centre_registration_notification','Centre Registration - Yes Care Foundation');
+                        $this->send_email($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
                         DB::commit();
-                        $res = array('status' => true , 'msg' => 'Registered successfully !', 'url' => 'yescare-centre');
+                        $res = array('status' => true , 'msg' => 'A link sent to you email, Please verify and proceed to login.', 'url' => 'yescare-centre');
                         echo json_encode($res);
                     }
                     else
@@ -1317,6 +1319,62 @@ class Maincontroller extends Controller
                 }
         }
     }
+    public function centre_email_verification(Request $request)
+    {
+        if(!empty($request->e))
+        {
+            $encoded_email = $request->e;
+            $email = base64_decode($encoded_email);
+            $centre_details = DB::table('diagnostic_centre')->select()
+                    ->where('email', $email)
+                    ->where('status', 'Inactive')
+                    ->where('is_verify', 'Pending')
+                    ->first();
+            if($centre_details)
+            {
+                $update = DB::table('diagnostic_centre')
+                ->where('email', $email)
+                ->update([
+                    'status' => 'Active',
+                    'is_verify' => 'Verified',
+                    'updated_at' => now()
+                ]);
+                if($update)
+                {
+                    $centreData = [
+                            'centre_name' => $centre_details->centre_name,
+                            'centre_code' => $centre_details->centre_code,
+                            'email' => $centre_details->email,
+                            'to_email' => $centre_details->email,
+                            'centre_owner_name' => $centre_details->owner_name,
+                            'phone' => $centre_details->phone,
+                            'address' => implode(', ', array_filter([
+                                $centre_details->addres ?? '',
+                                $centre_details->landmark ?? '',
+                                $centre_details->city ?? '',
+                                $centre_details->state ?? '',
+                                $centre_details->pincode ?? '',
+                            ], fn($value) => !is_null($value) && $value !== '')),
+                            'collection_charge' => $centre_details->collection_charge,
+                            'status' => 'Active',
+                            'type' => $centre_details->centre_type,
+                            'service_type' => $centre_details->service_type,
+                        ];
+                    $this->send_email($centreData,'centre_registration_notification','Centre Registration - Yes Care Foundation');
+                    return redirect('yescare-centre');
+                }
+                else
+                {
+                    return redirect('yescare-centre');
+                }
+            }
+            else
+            {
+                return redirect('yescare-centre');
+            }
+        }
+        
+    }
     public function our_videos(){
         $yescare_videos = DB::table('yescare_videos')->select('*')->where('status','Active')->orderBy('id','desc')->get();
         return view('our_videos',array('yescare_videos' => $yescare_videos));
@@ -1327,13 +1385,18 @@ class Maincontroller extends Controller
     public function apply_for_job(){
         return view('vacancy');
     }
-    public function get_centre_by_zip(Request $request)
+    public function get_centre_by_searchkey(Request $request)
     {
-        $zip = $request->zip;
-        if(!empty($zip))
+        $search_key = $request->search_key;
+        if(!empty($search_key))
         {
-            $centre_list = DB::table('diagnostic_centre')->where('zip',$zip)->where('status','Active')->select()
-        ->get();
+            $centre_list = DB::table('diagnostic_centre')
+            ->where(function ($query) use ($search_key) {
+                $query->where('zip', $search_key)
+                    ->orWhere('city', 'LIKE', '%' . $search_key . '%');
+            })
+            ->where('status', 'Active')
+            ->get();
         }
         else
         {

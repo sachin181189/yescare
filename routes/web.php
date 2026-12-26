@@ -42,10 +42,10 @@ Route::get('our-videos', [Maincontroller::class, 'our_videos'])->name('our_video
 Route::get('careers', [Maincontroller::class, 'careers'])->name('careers');
 Route::get('apply-for-job', [Maincontroller::class, 'apply_for_job'])->name('apply-for-job');
 Route::get('download-certificate', [Maincontroller::class, 'download_certificate'])->name('download-certificate');
-Route::post('get-centre-by-zip', [Maincontroller::class, 'get_centre_by_zip'])->name('get-centre-by-zip');
+Route::post('get-centre-by-searchkey', [Maincontroller::class, 'get_centre_by_searchkey'])->name('get-centre-by-searchkey');
 Route::get('download-idcard', [Maincontroller::class, 'download_idcard'])->name('download-idcard');
 Route::get('certificate', [Maincontroller::class, 'certificate'])->name('certificate');
-Route::get('diagnostic-centre', [Maincontroller::class, 'diagnostic_centre_list'])->name('diagnostic-centre');
+Route::get('tieup-centre', [Maincontroller::class, 'tieup_centre_list'])->name('tieup-centre');
 Route::get('centre-tie-up', [Maincontroller::class, 'centre_tie_up'])->name('centre-tie-up');
 Route::post('save-centre', [Maincontroller::class, 'save_centre'])->name('save-centre');
 Route::post('yes-member-store', [RazorpayPaymentController::class, 'yes_member_store'])->name('yes.member.store');
@@ -132,6 +132,9 @@ Route::middleware('checkcentre')->group(function () {
 	Route::get("centre/member-detail/{id}", [CentreController::class,'memberDetail']);
 	Route::get("centre/health-worker-detail/{id}", [CentreController::class,'healthWorkerDetail']);
 	Route::get('download-centre-certificate', [CentreController::class, 'download_centre_certificate'])->name('download-centre-certificate');
+	Route::get('centre/account', [CentreController::class, 'account'])->name('account');
+	Route::post('centre/save-account-detail', [CentreController::class, 'save_account_detail'])->name('save-account-detail');
+	Route::post('centre-email-verification', [CentreController::class, 'centre_email_verification'])->name('centre-email-verification');
 
 	Route::post("centre/change-booking-status", [CentreController::class,'changeBookingStatus'])->name('change-booking-status');
 	Route::get("centre/earning", [CentreController::class,'earning'])->name('earning');
