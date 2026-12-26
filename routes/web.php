@@ -135,6 +135,7 @@ Route::middleware('checkcentre')->group(function () {
 	Route::get('centre/account', [CentreController::class, 'account'])->name('account');
 	Route::post('centre/save-account-detail', [CentreController::class, 'save_account_detail'])->name('save-account-detail');
 	Route::post('centre-email-verification', [CentreController::class, 'centre_email_verification'])->name('centre-email-verification');
+	Route::post('centre/centre-upload-report', [CentreController::class, 'upload_report'])->name('centre-upload-report');
 
 	Route::post("centre/change-booking-status", [CentreController::class,'changeBookingStatus'])->name('change-booking-status');
 	Route::get("centre/earning", [CentreController::class,'earning'])->name('earning');
@@ -143,3 +144,12 @@ Route::middleware('checkcentre')->group(function () {
 	Route::post('centre/centre-member-payment-success', [CentreController::class, 'centre_member_payment_success'])->name('centre-member-payment-success');
 });
 
+Route::get('/test-mail', function () {
+
+    Mail::raw('This is a test email from Yes Care Foundation.', function ($message) {
+        $message->to('er.sachingaun@gmail.com')
+                ->subject('SMTP Test Email');
+    });
+
+    return 'Email sent successfully!';
+});

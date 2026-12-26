@@ -299,3 +299,85 @@ $('body').on('click', '#save-account-details', function(e) {
         }
     });
 });
+
+// upload report
+$('body').on('click', '#assign_staff', function(e) {
+    e.preventDefault();
+    $('.text-danger').html('');
+    let isValid = true;
+    const requiredFields = [
+        'booking_id'
+    ];
+    $.each(requiredFields, function(index, field) {
+        let input = $('[name="' + field + '"]');
+        let value = $.trim(input.val());
+        if (value === '') {
+            input.addClass('is-invalid');
+            $('.error-' + field).html('This field is required.');
+            isValid = false;
+        }
+    });
+    if (!isValid) {
+        setTimeout(function() {
+            $('.text-danger').html('');
+            $('.form-control').removeClass('is-invalid');
+        }, 5000);
+        return false;
+    }
+
+    let formData = new FormData($('#upload_report_form')[0]);
+    let btn = $(this);
+    btn.prop('disabled', true);
+    $('#paymentLoader').css('display', 'flex');
+
+    $.ajax({
+        type:'POST',
+        url:"centre-upload-report",
+        data: formData,
+        processData:false,
+        contentType:false,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        success:function(res){
+            $('#paymentLoader').hide();
+            btn.prop('disabled', false);
+            btn.prop('disabled', false);
+            var resp = JSON.parse(res);
+            if(resp.status == true)
+            {
+                Swal.fire({
+                    title: 'Success!',
+                    text: resp.msg,
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            location.reload();
+                        }
+                });
+
+            }
+            else
+            {
+                Swal.fire({
+                    title: 'Error!',
+                    text: resp.msg,
+                    icon: 'danger',
+                    confirmButtonText: 'OK'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // location.reload();
+                        }
+                });
+            }
+        },
+        error:function(xhr){
+            $('#paymentLoader').hide();
+            btn.prop('disabled', false);
+            btn.prop('disabled', false);
+            console.log("xhr.responseText");
+            console.log(xhr.responseText);
+        }
+    });
+});

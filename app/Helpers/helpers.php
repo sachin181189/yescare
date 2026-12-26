@@ -240,6 +240,7 @@ if (!function_exists('save_settlements')) {
                     $collection_charge = $booking_detail->collection_charge ?? 0;
 
                     $total_amount = $amount + $collection_charge;
+                    $status = 'Pending';
                 }
 
                 /*
@@ -289,6 +290,7 @@ if (!function_exists('save_settlements')) {
                     }
 
                     $total_amount = $amount;
+                    $status = 'Clear';
                 }
 
                 // Do not insert an invalid settlement
@@ -304,6 +306,7 @@ if (!function_exists('save_settlements')) {
                     'amount'           => $amount,
                     'collection_charge'=> $collection_charge,
                     'total_amount'     => $total_amount,
+                    'status'     => $status,
                     'date'             => date('Y-m-d'),
                 ];
 

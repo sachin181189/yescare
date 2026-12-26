@@ -903,7 +903,7 @@ class RazorpayPaymentController extends Controller
                     'booking_status' => 'Confirmed',
                     'payment_status' => 'Paid'
                 ];
-                $this->send_email($bookingData,'booking_confirmation','Booking Confirmation - Yes Care Foundation');
+                // $this->send_email($bookingData,'booking_confirmation','Booking Confirmation - Yes Care Foundation');
 
                 DB::commit();
                 $res = array('status' => true , 'msg' => 'Your booking is confirmed !');

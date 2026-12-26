@@ -649,9 +649,10 @@ class CentreController extends Controller
     public function earning()
     {
         $centre_id = Session::get('centre_id');
-        $earning = DB::table('centre_settlement_collection')->select('*')->where('centre_id',$centre_id)->orderBy('id','desc')->get();
+        $earning = DB::table('centre_settlement_collection')->select('*')->where('status', 'Clear')->where('centre_id',$centre_id)->orderBy('id','desc')->get();
         $total_earning = DB::table('centre_settlement_collection')
         ->where('centre_id', $centre_id)
+        ->where('status', 'Clear')
         ->sum('total_amount');
         return view('admin/earning')->with('earning',$earning)->with('total_earning',$total_earning);
     }
@@ -1071,5 +1072,66 @@ class CentreController extends Controller
         }
         $res = array('status' => $status , 'msg' => $msg);
         echo json_encode($res);
+    }
+    public function upload_report(Request $request)
+    {
+        $request->validate([
+        'booking_id'=>'required',
+        'report_file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10048',
+        ], [
+            'report_file.required' => 'Please select a document.',
+            'report_file.mimes' => 'Only PDF, JPG, JPEG and PNG files are allowed.',
+            'report_file.max' => 'File size should not exceed 10MB.',
+        ]);
+
+        DB::beginTransaction();
+        $data = $request->input();
+        if($request->hasFile('report_file'))
+        { 
+            $file = $request->file('report_file');
+
+            $report_file = time().'.'.$file->getClientOriginalExtension();
+
+            $file->move(public_path('yes/report_file/'), $report_file);
+
+            $upload_report = DB::table('bookings')
+            ->where('id',$data['booking_id'])
+            ->update(
+                [
+                    'report_file' => $report_file,
+                    'updated_at' => date('Y-m-d H:i:s')
+                ]
+            );
+            if($upload_report)
+            {
+                $change_settlement_status = DB::table('centre_settlement_collection')
+                ->where('source_id',$data['booking_id'])
+                ->update(
+                    [
+                        'status' => 'Clear',
+                        'updated_at' => date('Y-m-d H:i:s')
+                    ]
+                );
+                if($change_settlement_status)
+                {
+                    DB::commit();
+                    $res = array('status' => true , 'msg' => 'Report uploaded.');
+                    echo json_encode($res);
+                }
+                else
+                {
+                    DB::rollBack();
+                    $res = array('status' => false , 'msg' => 'Unable to upload report.');
+                    echo json_encode($res);
+                }
+            }
+
+        }
+        else
+        {
+            DB::rollBack();
+            $res = array('status' => false , 'msg' => 'Please select file to upload.');
+            echo json_encode($res);
+        }
     }
 }
