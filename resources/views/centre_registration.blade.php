@@ -1,4 +1,49 @@
     @include('includes.header')
+        <style>
+        .d-none{
+            display: none !important;
+        }
+        #paymentLoader {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 320px;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #ddd;
+    border-top-color: #007bff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+    </style>
+    <div id="paymentLoader" style="display:none;">
+    <div class="loader-content">
+        <div class="spinner"></div>
+        <h5>Processing Payment...</h5>
+        <p>Please wait, do not refresh or close this page.</p>
+    </div>
+</div>
     <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 min-h-screen">
         <div class="max-w-3xl mx-auto">
             <div class="scroll-reveal text-center mb-10">

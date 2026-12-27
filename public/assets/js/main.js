@@ -849,6 +849,7 @@ $('body').on('click','#rzp-button_centre',function(e){
 
     let btn = $(this);
     btn.prop('disabled', true);
+    $('#paymentLoader').css('display', 'flex');
     $.ajax({
 
                 type:'POST',
@@ -863,6 +864,8 @@ $('body').on('click','#rzp-button_centre',function(e){
 
                 success:function(res){
                 btn.prop('disabled', false);
+                $('#paymentLoader').hide();
+
                     var resp = JSON.parse(res);
 
                     if(resp.status == true)
@@ -903,7 +906,7 @@ $('body').on('click','#rzp-button_centre',function(e){
                 },
 
                 error:function(xhr){
-
+                    $('#paymentLoader').css('display', 'flex');
                     btn.prop('disabled', false);
                     $('.text-danger').html('');
 
