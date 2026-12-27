@@ -1341,12 +1341,12 @@ class Maincontroller extends Controller
                 ]);
                 if($update)
                 {
-                    $centreData = [
+                        $centreData = [
                             'centre_name' => $centre_details->centre_name,
                             'centre_code' => $centre_details->centre_code,
                             'email' => $centre_details->email,
                             'to_email' => $centre_details->email,
-                            'centre_owner_name' => $centre_details->owner_name,
+                            'centre_owner_name' => $centre_details->centre_owner_name,
                             'phone' => $centre_details->phone,
                             'address' => implode(', ', array_filter([
                                 $centre_details->addres ?? '',
@@ -1357,7 +1357,7 @@ class Maincontroller extends Controller
                             ], fn($value) => !is_null($value) && $value !== '')),
                             'collection_charge' => $centre_details->collection_charge,
                             'status' => 'Active',
-                            'type' => $centre_details->centre_type,
+                            'type' => $centre_details->type,
                             'service_type' => $centre_details->service_type,
                         ];
                     $this->send_email($centreData,'centre_registration_notification','Centre Registration - Yes Care Foundation');
