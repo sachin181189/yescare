@@ -320,7 +320,7 @@
                     <i class="fas fa-flask"></i> <span>Diagnostics & Test Details</span>
                 </div>
                 <div class="space-y-3 text-xs">
-                    <div><span class="text-slate-400 block text-[10px] uppercase font-bold">Diagnostic Test Included</span> <span id="bTestType" class="font-bold text-slate-900 leading-relaxed block">{{ $booking_detail->test_type }}</span></div>
+                    <div><span class="text-slate-400 block text-[10px] uppercase font-bold">Diagnostic Test Included</span> <span id="bTestType" class="font-bold text-slate-900 leading-relaxed block">{{ $booking_detail->test_name }}</span></div>
                     <div><span class="text-slate-400 block text-[10px] uppercase font-bold">Health Plan Package</span> <span id="bPackage" class="text-slate-700">{{ $booking_detail->package_name }}</span></div>
                     <div><span class="text-slate-400 block text-[10px] uppercase font-bold">Special Notes / Fasting</span> <span id="bNotes" class="text-slate-700 italic">NA</span></div>
                     <div><span class="text-slate-400 block text-[10px] uppercase font-bold">Status</span> <span id="bReportStatus" class="font-bold text-emerald-700">{{ $booking_detail->booking_status }}</span></div>
