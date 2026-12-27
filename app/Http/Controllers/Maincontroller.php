@@ -812,6 +812,19 @@ class Maincontroller extends Controller
 
         return true;     
     }
+    public function send_email_withoutbcc($arraydata='',$templatename,$subject)
+    {
+        $send = Mail::send($templatename, [
+            'data' => (object) $arraydata
+        ], function ($message) use ($arraydata,$subject) {
+
+            $message->to($arraydata['to_email'])
+                ->subject($subject);
+
+        });
+
+        return true;     
+    }
     public function update_user_address(Request $request)
     {
 
@@ -1299,7 +1312,7 @@ class Maincontroller extends Controller
                             'type' => $data['centre_type'],
                             'service_type' => $data['service_type'],
                         ];
-                        $this->send_email($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
+                        $this->send_email_withoutbcc($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
                         DB::commit();
                         $res = array('status' => true , 'msg' => 'A link sent to you email, Please verify and proceed to login.', 'url' => 'yescare-centre');
                         echo json_encode($res);
