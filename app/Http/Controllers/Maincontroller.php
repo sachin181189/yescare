@@ -1279,10 +1279,10 @@ class Maincontroller extends Controller
                     if($savecentre)
                     {
                         $centreData = [
-                            'id' => base64_encode($savecentre),
+                            'id' => $savecentre,
                             'centre_name' => $data['centre_name'],
                             'centre_code' => $data['centre_code'],
-                            'email' => $data['email'],
+                            'email' => base64_encode($data['email']),
                             'to_email' => $data['email'],
                             'centre_owner_name' => $data['owner_name'],
                             'phone' => $data['phone'],

@@ -54,6 +54,7 @@ Route::post('apply-job', [RazorpayPaymentController::class, 'apply_job'])->name(
 Route::post('apply-job-success', [RazorpayPaymentController::class, 'apply_job_success'])->name('apply-job-success');
 Route::post('donation-store', [RazorpayPaymentController::class, 'donation_store'])->name('donation.store');
 Route::post('donation-store-success', [RazorpayPaymentController::class, 'donation_store_success'])->name('donation-store-success');
+Route::get('centre-email-verification', [Maincontroller::class, 'centre_email_verification'])->name('centre-email-verification');
 
 Route::middleware('checkuser')->group(function () {
 	
@@ -134,7 +135,6 @@ Route::middleware('checkcentre')->group(function () {
 	Route::get('download-centre-certificate', [CentreController::class, 'download_centre_certificate'])->name('download-centre-certificate');
 	Route::get('centre/account', [CentreController::class, 'account'])->name('account');
 	Route::post('centre/save-account-detail', [CentreController::class, 'save_account_detail'])->name('save-account-detail');
-	Route::post('centre-email-verification', [CentreController::class, 'centre_email_verification'])->name('centre-email-verification');
 	Route::post('centre/centre-upload-report', [CentreController::class, 'upload_report'])->name('centre-upload-report');
 
 	Route::post("centre/change-booking-status", [CentreController::class,'changeBookingStatus'])->name('change-booking-status');
@@ -144,12 +144,12 @@ Route::middleware('checkcentre')->group(function () {
 	Route::post('centre/centre-member-payment-success', [CentreController::class, 'centre_member_payment_success'])->name('centre-member-payment-success');
 });
 
-Route::get('/test-mail', function () {
+// Route::get('/test-mail', function () {
 
-    Mail::raw('This is a test email from Yes Care Foundation.', function ($message) {
-        $message->to('er.sachingaun@gmail.com')
-                ->subject('SMTP Test Email');
-    });
+//     Mail::raw('This is a test email from Yes Care Foundation.', function ($message) {
+//         $message->to('er.sachingaun@gmail.com')
+//                 ->subject('SMTP Test Email');
+//     });
 
-    return 'Email sent successfully!';
-});
+//     return 'Email sent successfully!';
+// });
