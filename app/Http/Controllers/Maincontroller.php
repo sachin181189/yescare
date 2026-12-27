@@ -1281,7 +1281,8 @@ class Maincontroller extends Controller
                         'city' => $data['city'],
                         'state' => $data['state'],
                         'collection_charge' => $data['collection_charge'],
-                        'status' => 'Active',
+                        'status' => 'Inactive',
+                        'is_verify' => 'Pending',
                         'type' => $data['centre_type'],
                         'service_type' => $data['service_type'],
                         'landmark' => $data['landmark'],
@@ -1297,20 +1298,7 @@ class Maincontroller extends Controller
                             'centre_code' => $data['centre_code'],
                             'email' => base64_encode($data['email']),
                             'to_email' => $data['email'],
-                            'centre_owner_name' => $data['owner_name'],
-                            'phone' => $data['phone'],
-                            'address' => implode(', ', array_filter([
-                                $data['address'] ?? '',
-                                $data['landmark'] ?? '',
-                                $data['city'] ?? '',
-                                $data['state'] ?? '',
-                                $data['pincode'] ?? '',
-                            ], fn($value) => !is_null($value) && $value !== '')),
-                            'collection_charge' => $data['collection_charge'],
-                            'status' => 'Inactive',
-                            'is_verify' => 'Pending',
-                            'type' => $data['centre_type'],
-                            'service_type' => $data['service_type'],
+                            'centre_owner_name' => $data['owner_name']
                         ];
                         $this->send_email_withoutbcc($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
                         DB::commit();
