@@ -440,6 +440,7 @@
 
                             </div>
                         </div>
+                        <input type="hidden" name="centre_branch_id" value="" id="centre_branch_id">
                         <div class="pt-2 centrediv" style="width:49%;display: inline-block;">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-lang="hi">केंद्र का चयन करें (Select Centre)</label>
@@ -957,7 +958,7 @@
                 if(res.length > 0)
                 {
                     $.each(res, function(key,val) {
-                        html += `<option value="`+val.id+`" data-charge="`+val.collection_charge+`">`+val.centre_name+`</option>`;
+                        html += `<option value="`+val.c_id+`" data-charge="`+val.collection_charge+`">`+val.centre_name+`</option>`;
                     });
                 }
                 $("#centre_list").html(html);

@@ -132,9 +132,9 @@
                 </tr>
 
                 <tr>
-                    <td style="border-bottom:1px solid #eee;">Centre Code</td>
+                    <td style="border-bottom:1px solid #eee;">Address</td>
                     <td align="right" style="border-bottom:1px solid #eee;">
-                        {{ data_get($data, 'centre_code', 'N/A') }}
+                        {{ data_get($data, 'address', 'N/A') }}
                     </td>
                 </tr>
 

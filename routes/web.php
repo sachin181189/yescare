@@ -136,7 +136,11 @@ Route::middleware('checkcentre')->group(function () {
 	Route::get('centre/account', [CentreController::class, 'account'])->name('account');
 	Route::post('centre/save-account-detail', [CentreController::class, 'save_account_detail'])->name('save-account-detail');
 	Route::post('centre/centre-upload-report', [CentreController::class, 'upload_report'])->name('centre-upload-report');
-
+	Route::get("centre/centre-branch", [CentreController::class,'centre_branch'])->name('centre-branch');
+	Route::get("centre/edit-centre-branch/{id}", [CentreController::class,'edit_centre_branch'])->name('edit-centre-branch');
+	Route::post("centre/save-centre-branch", [CentreController::class,'save_centre_branch'])->name('save-centre-branch');
+	Route::post("centre/update-centre-branch", [CentreController::class,'update_centre_branch'])->name('update-centre-branch');
+	Route::post("centre/change-branch-status", [CentreController::class,'changeBranchStatus'])->name('change-branch-status');
 	Route::post("centre/change-booking-status", [CentreController::class,'changeBookingStatus'])->name('change-booking-status');
 	Route::get("centre/earning", [CentreController::class,'earning'])->name('earning');
 	Route::get("centre/add-centre-member", [CentreController::class,'add_centre_member'])->name('add-centre-member');

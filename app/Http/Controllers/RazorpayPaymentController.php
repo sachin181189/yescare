@@ -702,7 +702,11 @@ class RazorpayPaymentController extends Controller
         if($user_detail)
         {
             DB::beginTransaction();
-            $centre = $data['centre'];
+            $encoded_centre = $data['centre'];
+            $decoded_centre = base64_decode($encoded_centre);
+            $explodecentre_branch = explode("_",$decoded_centre);
+            $centre_id = $explodecentre_branch[0];
+            $centre_branch_id = $explodecentre_branch[1];
             
             if($data['test_type'] == 'Other')
             {
@@ -733,7 +737,7 @@ class RazorpayPaymentController extends Controller
             })
             ->first();
 
-                $centre_detail = DB::table('diagnostic_centre')->where('id', $centre)->first();
+                $centre_detail = DB::table('diagnostic_centre')->where('id', $centre_id)->first();
                 $email = $centre_detail->email;
                 $centre_name = $centre_detail->centre_name;
                 $centre_code = $centre_detail->centre_code;
@@ -766,7 +770,8 @@ class RazorpayPaymentController extends Controller
                 $postdata = array(
                     'booking_no' => $booking_no,
                     'customer_name' => $data['member_name'],
-                    'centre_id' => $data['centre'],
+                    'centre_id' => $centre_id,
+                    'centre_branch_id' => $centre_branch_id,
                     'package_id' => $user_detail->package_id,
                     'email' => $user_detail->email,
                     'mobile' => $user_detail->phone,
@@ -883,6 +888,7 @@ class RazorpayPaymentController extends Controller
 
                 $package_detail = DB::table('members_package')->where('id', $booking_detail->package_id)->first();
                 $centre_detail = DB::table('diagnostic_centre')->where('id', $booking_detail->centre_id)->first();
+                $centre_branch_detail = DB::table('centre_branch')->where('id', $booking_detail->centre_branch_id)->first();
                 $availableFieldWorker = DB::table('users')->where('id',$booking_detail->field_worker_id)->where('status',1)->first();
                 $bookingData = [
                     'id' => $booking_detail->booking_no,
@@ -898,8 +904,15 @@ class RazorpayPaymentController extends Controller
                     'health_worker_name' => 'NA',
                     'field_worker_email' => $availableFieldWorker->email??'NA',
                     'centre_email' => $centre_detail->email,
-                    'centre_name' => $centre_detail->centre_name,
+                    'centre_name' => $centre_branch_detail->centre_name,
                     'centre_code' => $centre_detail->centre_code,
+                    'address' => implode(', ', array_filter([
+                        $centre_branch_detail->address ?? '',
+                        $centre_branch_detail->city ?? '',
+                        $centre_branch_detail->state ?? '',
+                        $centre_branch_detail->pincode ?? '',
+                        $centre_branch_detail->landmark ?? '',
+                    ], fn($value) => !is_null($value) && $value !== '')),
                     'booking_status' => 'Confirmed',
                     'payment_status' => 'Paid'
                 ];

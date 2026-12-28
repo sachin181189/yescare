@@ -1134,4 +1134,142 @@ class CentreController extends Controller
             echo json_encode($res);
         }
     }
+    public function centre_branch()
+    {
+        $centre_id = Session::get('centre_id');
+        $branch_list = DB::table('centre_branch')
+        ->where('centre_id', $centre_id)
+        ->get();
+        return view('admin/centre_branch')->with('branch_list',$branch_list);
+    }
+    public function save_centre_branch(Request $request)
+    {
+        $request->validate([
+            'branch_name'=>'required',
+            'phone'=>'required',
+            'address'=>'required',
+            'city'=>'required',
+            'state'=>'required',
+            'zip'=>'required',
+        ]);
+        $data = $request->input();
+        $centre_id = Session::get('centre_id');
+
+        $zipcount = DB::table('centre_branch')
+        ->where('zip', $data['zip'])
+        ->where('centre_id', $centre_id)
+        ->count();
+        if($zipcount > 0)
+        {
+            return redirect('centre/centre-branch')->with('error', 'Pincode already exist');;
+        }
+        else
+        {
+            $savecentre = DB::table('centre_branch')->insertGetId(
+                [
+                'centre_id' => Session::get('centre_id'),
+                'branch_name' => $data['branch_name'],
+                'phone' => $data['phone'],
+                'address' => $data['address'],
+                'city' => $data['city'],
+                'state' => $data['state'],
+                'landmark' => $data['landmark'],
+                'zip' => $data['zip'],
+                'status' => 'Active'
+                ]
+            );
+            if($savecentre)
+            {
+                return redirect('centre/centre-branch')->with('success', 'Centre branch created');;
+            }
+            else
+            {
+                return redirect('centre/centre-branch')->with('error', 'Something went wrong, Please try again.');;
+            }
+
+        }
+    }
+    public function changeBranchStatus(Request $request)
+    {
+        $data = $request->input();
+        $id = $data['id'];
+        $status = $data['status'];
+        $updatestatus = DB::table('centre_branch')
+                ->where('id', $id)
+                ->update(
+                    [
+                        'status' => $status
+                    ]
+                );
+        if($updatestatus)
+        {
+            return "Changed";
+        }
+        else
+        {
+             return "Failed";
+        }
+    }
+    public function edit_centre_branch(Request $request)
+    {
+        $centre_id = Session::get('centre_id');
+        $id = $request->id;
+        $branch_list = DB::table('centre_branch')
+        ->where('centre_id', $centre_id)
+        ->get();
+        $branch_detail = DB::table('centre_branch')
+        ->where('centre_id', $centre_id)
+        ->where('id', $id)
+        ->first();
+        return view('admin/centre_branch')->with('branch_list',$branch_list)->with('branch_detail',$branch_detail);
+    }
+    public function update_centre_branch(Request $request)
+    {
+        $request->validate([
+            'branch_name'=>'required',
+            'phone'=>'required',
+            'address'=>'required',
+            'city'=>'required',
+            'state'=>'required',
+            'zip'=>'required',
+            'hidden_id'=>'required',
+        ]);
+        $data = $request->input();
+        $centre_id = Session::get('centre_id');
+        $id = $data['hidden_id'];
+        $zipcount = DB::table('centre_branch')
+        ->where('zip', $data['zip'])
+        ->where('centre_id', $centre_id)
+        ->where('id','!=' , $id)
+        ->count();
+        if($zipcount > 0)
+        {
+            return redirect('centre/centre-branch')->with('error', 'Pincode already exist');;
+        }
+        else
+        {
+            $updatecentre = DB::table('centre_branch')
+            ->where('id', $id)
+            ->where('centre_id', Session::get('centre_id'))
+            ->update([
+                'address' => $data['address'],
+                'branch_name' => $data['branch_name'],
+                'phone' => $data['phone'],
+                'city' => $data['city'],
+                'state' => $data['state'],
+                'landmark' => $data['landmark'],
+                'zip' => $data['zip'],
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+            if($updatecentre)
+            {
+                return redirect('centre/centre-branch')->with('success', 'Centre branch details updated');;
+            }
+            else
+            {
+                return redirect('centre/centre-branch')->with('error', 'Something went wrong, Please try again.');;
+            }
+
+        }
+    }
 }

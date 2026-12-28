@@ -34,6 +34,11 @@
             <span>Members</span>
         </a>
 
+        <a href="{{ url('centre/centre-branch') }}" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 group text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <i class="fas fa-user-nurse w-5 text-center text-base transition-transform group-hover:scale-110 text-slate-400 group-hover:text-slate-700"></i>
+            <span>Centre Branch</span>
+        </a>
+
         <a href="{{ url('centre/account') }}" class="flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 group text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
             <i class="fas fa-user-nurse w-5 text-center text-base transition-transform group-hover:scale-110 text-slate-400 group-hover:text-slate-700"></i>
             <span>Account</span>

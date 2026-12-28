@@ -1208,10 +1208,15 @@ class Maincontroller extends Controller
         $visit_type = $request->visit_type;
         $zip = Session::get('user_zip');
         $centre_list = DB::table('diagnostic_centre')
-            ->where('type', $type)
-            ->whereIn('service_type', [$visit_type, 'Both'])
-            ->where('zip', $zip)
-            ->get();
+        ->join('centre_branch', 'diagnostic_centre.id', '=', 'centre_branch.centre_id')
+        ->where('diagnostic_centre.type', $type)
+        ->whereIn('diagnostic_centre.service_type', [$visit_type, 'Both'])
+        ->where('centre_branch.zip', $zip)
+        ->where('diagnostic_centre.status', 'Active')
+        ->where('centre_branch.status', 'Active')
+        ->select('diagnostic_centre.id','centre_branch.branch_name as centre_name','diagnostic_centre.collection_charge',DB::raw("TO_BASE64(CONCAT(diagnostic_centre.id, '_', centre_branch.id)) as c_id"))
+        ->distinct()
+        ->get();
         return $centre_list;
     }
     public function tieup_centre_list(Request $request)
@@ -1292,18 +1297,40 @@ class Maincontroller extends Controller
                     );
                     if($savecentre)
                     {
-                        $centreData = [
-                            'id' => $savecentre,
-                            'centre_name' => $data['centre_name'],
-                            'centre_code' => $data['centre_code'],
-                            'email' => base64_encode($data['email']),
-                            'to_email' => $data['email'],
-                            'centre_owner_name' => $data['owner_name']
-                        ];
-                        $this->send_email_withoutbcc($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
-                        DB::commit();
-                        $res = array('status' => true , 'msg' => 'A link sent to you email, Please verify and proceed to login.', 'url' => 'yescare-centre');
-                        echo json_encode($res);
+                        $save_branch = DB::table('centre_branch')->insertGetId(
+                            [
+                            'centre_id' => $savecentre,
+                            'branch_name' => $data['centre_name'],
+                            'phone' => $data['phone'],
+                            'address' => $data['address'],
+                            'city' => $data['city'],
+                            'state' => $data['state'],
+                            'landmark' => $data['landmark'],
+                            'zip' => $data['pincode'],
+                            'status' => 'Active'
+                            ]
+                        );
+                        if($save_branch)
+                        {
+                            $centreData = [
+                                'id' => $savecentre,
+                                'centre_name' => $data['centre_name'],
+                                'centre_code' => $data['centre_code'],
+                                'email' => base64_encode($data['email']),
+                                'to_email' => $data['email'],
+                                'centre_owner_name' => $data['owner_name']
+                            ];
+                            $this->send_email_withoutbcc($centreData,'centre_verification','Centre Email Verification - Yes Care Foundation');
+                            DB::commit();
+                            $res = array('status' => true , 'msg' => 'A link sent to you email, Please verify and proceed to login.', 'url' => 'yescare-centre');
+                            echo json_encode($res);
+                        }
+                        else
+                        {
+                            DB::rollBack();
+                            $res = array('status' => false , 'msg' => 'Something went wrong !', 'url' => 'centre-tie-up');
+                            echo json_encode($res);
+                        }
                     }
                     else
                     {
@@ -1350,7 +1377,7 @@ class Maincontroller extends Controller
                             'centre_owner_name' => $centre_details->centre_owner_name,
                             'phone' => $centre_details->phone,
                             'address' => implode(', ', array_filter([
-                                $centre_details->addres ?? '',
+                                $centre_details->address ?? '',
                                 $centre_details->landmark ?? '',
                                 $centre_details->city ?? '',
                                 $centre_details->state ?? '',
@@ -1391,18 +1418,27 @@ class Maincontroller extends Controller
         $search_key = $request->search_key;
         if(!empty($search_key))
         {
-            $centre_list = DB::table('diagnostic_centre')
-            ->where(function ($query) use ($search_key) {
-                $query->where('zip', $search_key)
-                    ->orWhere('city', 'LIKE', '%' . $search_key . '%');
-            })
-            ->where('status', 'Active')
-            ->get();
+                $centre_list = DB::table('diagnostic_centre')
+                ->join('centre_branch', 'diagnostic_centre.id', '=', 'centre_branch.centre_id')
+                ->where(function ($query) use ($search_key) {
+                $query->where('centre_branch.zip', $search_key)
+                    ->orWhere('centre_branch.city', 'LIKE', '%' . $search_key . '%');
+                })
+                ->where('diagnostic_centre.status', 'Active')
+                ->where('centre_branch.status', 'Active')
+                ->select('diagnostic_centre.*')
+                ->distinct()
+                ->get();
         }
         else
         {
-            $centre_list = DB::table('diagnostic_centre')->where('status','Active')->select()
-        ->get();
+                $centre_list = DB::table('diagnostic_centre')
+                ->join('centre_branch', 'diagnostic_centre.id', '=', 'centre_branch.centre_id')
+                ->where('diagnostic_centre.status', 'Active')
+                ->where('centre_branch.status', 'Active')
+                ->select('diagnostic_centre.*')
+                ->distinct()
+                ->get();
         }
         $res = array('status' => true , 'msg' => 'Success','centre_list'=>$centre_list);
         echo json_encode($res);
