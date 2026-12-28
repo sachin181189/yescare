@@ -48,7 +48,7 @@
                             <div>
                                 <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पिनकोड/शहर*</label>
                                 <label for="fw-zip" class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode/City</label>
-                                <input type="text" id="search_key" name="search_key" inputmode="numeric" maxlength="10" placeholder="Enter Pincode or city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                                <input type="text" id="search_key" name="search_key" placeholder="Enter Pincode or city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
                             </div>
                             <div style="margin-top: 13px;">
                                 <button type="button" class="w-full bg-brand-orange text-white font-bold text-base py-4 rounded-full hover:bg-brand-orange-hover shadow-glow-orange hover:scale-[0.99] active:scale-95 transition-all" onclick="show_centre_list();">
