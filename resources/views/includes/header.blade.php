@@ -430,58 +430,6 @@
             elements.forEach(el => observer.observe(el));
         }
 
-        // document.addEventListener('DOMContentLoaded', () => {
-        //     const savedLang = localStorage.getItem('preferredLang') || 'en';
-        //     setLanguage(savedLang);
-
-        //     // Initialize Scroll Reveal Animations
-        //     initScrollReveal();
-
-        //     // ── First-visit notice modal ──────────────────────────────────
-        //     const modal = document.getElementById('firstVisitNoticeModal');
-        //     if (modal) {
-        //         if (!localStorage.getItem('hasSeenNotice')) {
-        //             setTimeout(() => modal.classList.remove('opacity-0', 'pointer-events-none'), 800);
-        //         } else {
-        //             modal.remove();
-        //         }
-        //     }
-
-        //     // Escape key closes the notice modal
-        //     document.addEventListener('keydown', e => {
-        //         if (e.key === 'Escape') closeNoticeModal();
-        //     });
-
-        //     // ── Mobile menu toggle ────────────────────────────────────────
-        //     const mobBtn  = document.getElementById('mobileMenuBtn');
-        //     const mobMenu = document.getElementById('mobileMenu');
-        //     const mobIcon = document.getElementById('mobileMenuIcon');
-
-        //     function closeMobileMenu() {
-        //         if (!mobMenu || mobMenu.classList.contains('hidden')) return;
-        //         mobMenu.classList.add('hidden');
-        //         if (mobIcon) mobIcon.className = 'fas fa-bars text-lg';
-        //         if (mobBtn)  mobBtn.setAttribute('aria-expanded', 'false');
-        //     }
-
-        //     if (mobBtn && mobMenu) {
-        //         mobBtn.addEventListener('click', () => {
-        //             const isHidden = mobMenu.classList.contains('hidden');
-        //             mobMenu.classList.toggle('hidden');
-        //             if (mobIcon) mobIcon.className = isHidden ? 'fas fa-times text-lg' : 'fas fa-bars text-lg';
-        //             mobBtn.setAttribute('aria-expanded', String(isHidden));
-        //         });
-
-        //         // Auto-close when any link inside the mobile drawer is clicked
-        //         mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
-
-        //         // Close on click-outside
-        //         document.addEventListener('click', e => {
-        //             if (!mobBtn.contains(e.target) && !mobMenu.contains(e.target)) closeMobileMenu();
-        //         });
-        //     }
-        // });
-
         // second js
         function switchTab(targetId) {
             // Hide all panels
@@ -600,126 +548,15 @@
             }
         }
 
-        // function setVitalsDateToday() {
-        //     const today = new Date().toISOString().split('T')[0];
-        //     const dateInput = document.getElementById('vitalInputDate');
-        //     if (dateInput) dateInput.value = today;
-        // }
-
-        // function handlePatientSelectChange(memberId) {
-        //     const infoBox = document.getElementById('hwSelectedPatientInfo');
-        //     if (!infoBox) return;
-
-        //     if (!memberId) {
-        //         infoBox.classList.add('hidden');
-        //         return;
-        //     }
-
-        //     const member = window.YesCareStore.getMemberById(memberId);
-        //     if (!member) {
-        //         infoBox.classList.add('hidden');
-        //         return;
-        //     }
-
-        //     const avatarEl = document.getElementById('hwPatAvatar');
-        //     const nameEl = document.getElementById('hwPatName');
-        //     const detailsEl = document.getElementById('hwPatDetails');
-        //     const lastReadingEl = document.getElementById('hwPatLastReading');
-
-        //     if (avatarEl) avatarEl.textContent = (member.full_name || 'P').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-        //     if (nameEl) nameEl.textContent = member.full_name;
-        //     if (detailsEl) detailsEl.textContent = `${member.code} • ${member.mobile} • ${member.gender || 'Male'} • ${member.age || 35} Yrs`;
-        //     if (lastReadingEl) {
-        //         if (member.vitals_history && member.vitals_history.length > 0) {
-        //             const last = member.vitals_history[0];
-        //             lastReadingEl.innerHTML = `Last Fasting: <b>${last.fasting_sugar}</b> mg/dL | PP: <b>${last.pp_sugar}</b>`;
-        //         } else {
-        //             lastReadingEl.textContent = 'No prior vitals logged';
-        //         }
-        //     }
-
-        //     infoBox.classList.remove('hidden');
-        // }
-
-        // function evaluateSugarInputs() {
-        //     const fastingInput = document.getElementById('vitalInputFasting');
-        //     const ppInput = document.getElementById('vitalInputPP');
-        //     const fastingBadge = document.getElementById('fastingEvaluationBadge');
-        //     const ppBadge = document.getElementById('ppEvaluationBadge');
-
-        //     if (fastingInput && fastingBadge) {
-        //         const val = parseFloat(fastingInput.value);
-        //         if (isNaN(val)) {
-        //             fastingBadge.className = 'h-6 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5';
-        //             fastingBadge.innerHTML = `<i class="fas fa-info-circle text-slate-400 translate-x-1"></i> <span>Normal: 70–99 mg/dL</span>`;
-        //         } else if (val < 100) {
-        //             fastingBadge.className = 'h-6 text-[11px] font-bold text-emerald-600 flex items-center gap-1.5';
-        //             fastingBadge.innerHTML = `<i class="fas fa-check-circle text-emerald-500 translate-x-1"></i> <span>Normal Fasting (&lt;100 mg/dL)</span>`;
-        //         } else if (val <= 125) {
-        //             fastingBadge.className = 'h-6 text-[11px] font-bold text-amber-600 flex items-center gap-1.5';
-        //             fastingBadge.innerHTML = `<i class="fas fa-exclamation-circle text-amber-500 translate-x-1"></i> <span>Pre-diabetic (100–125 mg/dL)</span>`;
-        //         } else {
-        //             fastingBadge.className = 'h-6 text-[11px] font-bold text-rose-600 flex items-center gap-1.5';
-        //             fastingBadge.innerHTML = `<i class="fas fa-exclamation-triangle text-rose-500 translate-x-1"></i> <span>Diabetic Range (≥126 mg/dL)</span>`;
-        //         }
-        //     }
-
-        //     if (ppInput && ppBadge) {
-        //         const val = parseFloat(ppInput.value);
-        //         if (isNaN(val)) {
-        //             ppBadge.className = 'h-6 text-[11px] font-semibold text-slate-500 flex items-center gap-1.5';
-        //             ppBadge.innerHTML = `<i class="fas fa-info-circle text-slate-400 translate-x-1"></i> <span>Normal: &lt;140 mg/dL</span>`;
-        //         } else if (val < 140) {
-        //             ppBadge.className = 'h-6 text-[11px] font-bold text-emerald-600 flex items-center gap-1.5';
-        //             ppBadge.innerHTML = `<i class="fas fa-check-circle text-emerald-500 translate-x-1"></i> <span>Normal Post-Meal (&lt;140 mg/dL)</span>`;
-        //         } else if (val <= 199) {
-        //             ppBadge.className = 'h-6 text-[11px] font-bold text-amber-600 flex items-center gap-1.5';
-        //             ppBadge.innerHTML = `<i class="fas fa-exclamation-circle text-amber-500 translate-x-1"></i> <span>Pre-diabetic Range (140–199 mg/dL)</span>`;
-        //         } else {
-        //             ppBadge.className = 'h-6 text-[11px] font-bold text-rose-600 flex items-center gap-1.5';
-        //             ppBadge.innerHTML = `<i class="fas fa-exclamation-triangle text-rose-500 translate-x-1"></i> <span>Elevated Diabetic (≥200 mg/dL)</span>`;
-        //         }
-        //     }
-        // }
-
-        // function resetVitalsForm() {
-        //     const form = document.getElementById('hwVitalsLogForm');
-        //     if (form) {
-        //         const dateVal = document.getElementById('vitalInputDate') ? document.getElementById('vitalInputDate').value : new Date().toISOString().split('T')[0];
-        //         form.reset();
-        //         if (document.getElementById('vitalInputDate')) document.getElementById('vitalInputDate').value = dateVal;
-        //     }
-        //     const infoBox = document.getElementById('hwSelectedPatientInfo');
-        //     if (infoBox) infoBox.classList.add('hidden');
-        //     evaluateSugarInputs();
-        // }
-
-        //         document.addEventListener('DOMContentLoaded', () => {
-        //     let savedLang = 'hi';
-        //     try {
-        //         if (localStorage.getItem('langSelectedByUser') === 'true') {
-        //             savedLang = localStorage.getItem('preferredLang') || 'en';
-        //         }
-        //     } catch (e) {}
-        //     setLanguage(savedLang, false);
-
-        //     // Handle URL hash on load
-        //     const hash = window.location.hash.replace('#', '');
-        //     if (hash && document.getElementById(hash)) {
-        //         switchTab(hash);
-        //     }
-
-        // });
-
         document.addEventListener('DOMContentLoaded', () => {
 
     // Apply saved language preference
-    let savedLang = 'hi';
+    let savedLang = 'en';
 
     try {
-        savedLang = localStorage.getItem('preferredLang') || 'hi';
+        savedLang = localStorage.getItem('preferredLang') || 'en';
     } catch (e) {
-        savedLang = 'hi';
+        savedLang = 'en';
     }
 
     setLanguage(savedLang, false);
