@@ -798,6 +798,8 @@ class RazorpayPaymentController extends Controller
                     if($data['visit_type'] != 'Home')
                     {
                         $package_detail = DB::table('members_package')->where('id', $user_detail->package_id)->first();
+                        $centre_branch_detail = DB::table('centre_branch')->where('id', $centre_branch_id)->first();
+
                         $bookingData = [
                             'id' => $booking_no,
                             'member_name' => $data['member_name'],
@@ -811,7 +813,14 @@ class RazorpayPaymentController extends Controller
                             'field_worker_email' => $availableFieldWorker->email??'NA',
                             'centre_email' => $centre_email,
                             'to_email' => $centre_email,
-                            'centre_name' => $centre_name,
+                            'centre_name' => $centre_branch_detail->centre_name,
+                            'address' => implode(', ', array_filter([
+                                $centre_branch_detail->address ?? '',
+                                $centre_branch_detail->city ?? '',
+                                $centre_branch_detail->state ?? '',
+                                $centre_branch_detail->pincode ?? '',
+                                $centre_branch_detail->landmark ?? '',
+                            ], fn($value) => !is_null($value) && $value !== '')),
                             'centre_code' => $centre_code,
                             'test_name' => $test_name,
                             'booking_status' => 'Confirmed',
