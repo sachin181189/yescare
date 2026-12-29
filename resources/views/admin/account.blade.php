@@ -378,7 +378,7 @@ i.fa.fa-toggle-off {
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Account Holder Name*</label>
                                 <input type="text" name="account_holder_name" value="{{ $bank_details->account_holder_name??'' }}"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
-                                    required>
+                                    required @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-account_holder_name"></p>
                             </div>
 
@@ -389,7 +389,7 @@ i.fa.fa-toggle-off {
                                 <input type="text" name="account_number" id="account_number" value="{{ $bank_details->account_number??'' }}"
                                     inputmode="numeric"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
-                                    required>
+                                    required @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-account_number"></p>
                             </div>
 
@@ -400,7 +400,7 @@ i.fa.fa-toggle-off {
                                 <input type="text" name="account_number_confirmation" value="{{ $bank_details->account_number??'' }}"
                                     inputmode="numeric"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
-                                    required>
+                                    required @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-account_number_confirmation"></p>
                             </div>
 
@@ -412,7 +412,7 @@ i.fa.fa-toggle-off {
                                     maxlength="11"
                                     style="text-transform: uppercase;"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
-                                    required>
+                                    required @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-ifsc_code"></p>
                             </div>
 
@@ -422,7 +422,7 @@ i.fa.fa-toggle-off {
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Bank Name*</label>
                                 <input type="text" name="bank_name" value="{{ $bank_details->bank_name??'' }}"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
-                                    required>
+                                    required @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-bank_name"></p>
                             </div>
 
@@ -431,7 +431,7 @@ i.fa.fa-toggle-off {
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">बैंक शाखा (Branch Name)</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Branch Name</label>
                                 <input type="text" name="branch_name" value="{{ $bank_details->branch_name??'' }}"
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm" @if($bank_details) disabled @endif>
                             </div>
 
                             <!-- UPI ID -->
@@ -440,18 +440,19 @@ i.fa.fa-toggle-off {
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">UPI ID (Optional)</label>
                                 <input type="text" name="upi_id" value="{{ $bank_details->upi_id??'' }}"
                                     placeholder="example@upi"
-                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm" @if($bank_details) disabled @endif>
                                 <p class="help-block text-danger error-upi_id"></p>
                             </div>
 
                         </div>
                     </div>
-
+                    @if(!$bank_details)
                     <button type="submit" id="save-account-details"
-                        class="w-full bg-brand-green text-white font-bold text-base py-4 rounded-full hover:bg-brand-green-hover shadow-glow-green hover:scale-[0.99] active:scale-95 transition-all">
+                        class="disabled w-full bg-brand-green text-white font-bold text-base py-4 rounded-full hover:bg-brand-green-hover shadow-glow-green hover:scale-[0.99] active:scale-95 transition-all">
                         <span data-lang="hi">बैंक विवरण सुरक्षित करें (Save Account Details)</span>
                         <span data-lang="en" class="hide-lang opacity-0">Save Account Details</span>
                     </button>
+                    @endif
 
                 </form>
             </div>
