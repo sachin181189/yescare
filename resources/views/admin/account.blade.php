@@ -376,7 +376,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">खाताधारक का नाम*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Account Holder Name*</label>
-                                <input type="text" name="account_holder_name" value="{{ $bank_details->account_holder_name }}"
+                                <input type="text" name="account_holder_name" value="{{ $bank_details->account_holder_name??'' }}"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                                     required>
                                 <p class="help-block text-danger error-account_holder_name"></p>
@@ -386,7 +386,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">बैंक खाता संख्या*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Account Number*</label>
-                                <input type="text" name="account_number" id="account_number" value="{{ $bank_details->account_number }}"
+                                <input type="text" name="account_number" id="account_number" value="{{ $bank_details->account_number??'' }}"
                                     inputmode="numeric"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                                     required>
@@ -397,7 +397,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">खाता संख्या दोबारा दर्ज करें*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Confirm Account Number*</label>
-                                <input type="text" name="account_number_confirmation" value="{{ $bank_details->account_number }}"
+                                <input type="text" name="account_number_confirmation" value="{{ $bank_details->account_number??'' }}"
                                     inputmode="numeric"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                                     required>
@@ -408,7 +408,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">IFSC कोड*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">IFSC Code*</label>
-                                <input type="text" name="ifsc_code" value="{{ $bank_details->ifsc_code }}"
+                                <input type="text" name="ifsc_code" value="{{ $bank_details->ifsc_code??'' }}"
                                     maxlength="11"
                                     style="text-transform: uppercase;"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
@@ -420,7 +420,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">बैंक का नाम*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Bank Name*</label>
-                                <input type="text" name="bank_name" value="{{ $bank_details->bank_name }}"
+                                <input type="text" name="bank_name" value="{{ $bank_details->bank_name??'' }}"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                                     required>
                                 <p class="help-block text-danger error-bank_name"></p>
@@ -430,7 +430,7 @@ i.fa.fa-toggle-off {
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">बैंक शाखा (Branch Name)</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Branch Name</label>
-                                <input type="text" name="branch_name" value="{{ $bank_details->branch_name }}"
+                                <input type="text" name="branch_name" value="{{ $bank_details->branch_name??'' }}"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
                             </div>
 
@@ -438,7 +438,7 @@ i.fa.fa-toggle-off {
                             <div class="sm:col-span-2">
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">UPI ID (वैकल्पिक)</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">UPI ID (Optional)</label>
-                                <input type="text" name="upi_id" value="{{ $bank_details->upi_id }}"
+                                <input type="text" name="upi_id" value="{{ $bank_details->upi_id??'' }}"
                                     placeholder="example@upi"
                                     class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
                                 <p class="help-block text-danger error-upi_id"></p>

@@ -913,7 +913,7 @@ class RazorpayPaymentController extends Controller
                     'health_worker_name' => 'NA',
                     'field_worker_email' => $availableFieldWorker->email??'NA',
                     'centre_email' => $centre_detail->email,
-                    'centre_name' => $centre_branch_detail->centre_name,
+                    'centre_name' => $centre_branch_detail->branch_name,
                     'centre_code' => $centre_detail->centre_code,
                     'address' => implode(', ', array_filter([
                         $centre_branch_detail->address ?? '',
