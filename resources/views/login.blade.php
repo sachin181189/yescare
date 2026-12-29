@@ -6,6 +6,21 @@
    </style>
     <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 min-h-screen flex items-center justify-center">
         <div class="scroll-reveal max-w-md w-full bg-white rounded-3xl shadow-card p-8 sm:p-10 border border-slate-200/90">
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-xl mb-8">
+
+                <a href="{{ url('login') }}"
+                    class="p-2 py-3 rounded-lg text-sm font-bold transition-all
+                    {{ request()->is('login') ? 'bg-brand-green text-white shadow-sm' : 'text-slate-600 hover:bg-white' }}">
+                    <i class="fas fa-user mr-1"></i> Member Login
+                </a>
+
+                <a href="{{ url('yescare-centre') }}"
+                    class="p-2 py-3 rounded-lg text-sm font-bold transition-all
+                    {{ !request()->is('login') ? 'bg-brand-green text-white shadow-sm' : 'text-slate-600 hover:bg-white' }}">
+                    <i class="fas fa-hospital mr-1"></i> Centre Login
+                </a>
+
+            </div>
             <div class="text-center mb-8">
                 <div class="w-14 h-14 rounded-2xl bg-brand-green-light text-brand-green flex items-center justify-center mx-auto mb-3 text-xl font-bold">
                     <i class="fas fa-lock"></i>
@@ -65,4 +80,5 @@
             $('.error-control').remove();
 
         }, 5000);
+
 </script>

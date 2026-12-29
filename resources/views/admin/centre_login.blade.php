@@ -42,6 +42,21 @@
 
         <!-- Login Card -->
         <div class="bg-white rounded-3xl p-8 shadow-card border border-slate-200/80 space-y-6">
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-xl mb-8">
+
+                <a href="{{ url('login') }}"
+                    class="p-2 py-3 rounded-lg text-sm font-bold transition-all
+                    {{ request()->is('login') ? 'bg-brand-green text-white shadow-sm' : 'text-slate-600 hover:bg-white' }}">
+                    <i class="fas fa-user mr-1"></i> Member Login
+                </a>
+
+                <a href="{{ url('yescare-centre') }}"
+                    class="p-2 py-3 rounded-lg text-sm font-bold transition-all
+                    {{ !request()->is('login') ? 'bg-brand-green text-white shadow-sm' : 'text-slate-600 hover:bg-white' }}">
+                    <i class="fas fa-hospital mr-1"></i> Centre Login
+                </a>
+
+            </div>
             <div class="text-left pb-2 border-b border-slate-100">
                 <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Centre Sign In</h1>
                 <p class="text-xs text-slate-500 mt-1">Authorized personnel and foundation centres only.</p>
