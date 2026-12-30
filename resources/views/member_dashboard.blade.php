@@ -453,6 +453,7 @@
                             </div>
                         </div>
                             <p id="collection_charge" style="color:red;"></p>
+                            <p id="centre_error" style="color:red;"></p>
 
                         <div class="pt-4">
                             <button type="submit" id="rzp-booking" class="w-full sm:w-auto px-8 py-3.5 text-sm font-bold text-white bg-brand-green hover:bg-brand-green-hover rounded-full shadow-glow-green hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
@@ -941,6 +942,7 @@
    <script>
         function get_centre_list(centre_type)
         {
+            $("#centre_error").html('');
             let visit_type = $('input[name="visit_type"]:checked').val();
             $.ajax({
              url: "{{ route('get-centre-list') }}",
@@ -960,6 +962,10 @@
                     $.each(res, function(key,val) {
                         html += `<option value="`+val.c_id+`" data-charge="`+val.collection_charge+`">`+val.centre_name+`</option>`;
                     });
+                }
+                else
+                {
+                    $("#centre_error").html('No centre is available at your location. Please check or update your address.');
                 }
                 $("#centre_list").html(html);
                 $("#collection_charge").html('');
@@ -1000,6 +1006,7 @@
             }
             $("#centre_type").val('');
             $("#centre_list").val('').data('charge','NA');
+            $("#centre_error").html('');
        }
         function show_hide_prescription(type)
        {
