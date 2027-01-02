@@ -691,55 +691,61 @@ class RazorpayPaymentController extends Controller
         $data = $request->input();
         $booking_date = date("Y-m-d", strtotime($data['booking_date']));
         $booking_time = $data['booking_time'];
-        $visit_type = $data['visit_type'];
-        $test_type = $data['test_type'];
         $user_id = Session::get('user_id');
         
         $user_detail = DB::table('users')->select('users.*', 'purchased_package.package_id')
         ->join('purchased_package', 'purchased_package.user_id', '=', 'users.id')
         ->where('users.id', $user_id)
         ->first();
+        $package_detail = DB::table('members_package')->where('id', $user_detail->package_id)->first();
         if($user_detail)
         {
-            DB::beginTransaction();
-            $encoded_centre = $data['centre'];
-            $decoded_centre = base64_decode($encoded_centre);
-            $explodecentre_branch = explode("_",$decoded_centre);
-            $centre_id = $explodecentre_branch[0];
-            $centre_branch_id = $explodecentre_branch[1];
-            
-            if($data['test_type'] == 'Other')
+            if($package_detail->description == 'diabetic-care' || $package_detail->description == 'anual-health-care')
             {
-                if($request->hasFile('prescription'))
-                { 
-                    $file = $request->file('prescription');
+                if($booking_date < $user_detail->next_booking)
+                {
+                    $res = array('status' => false , 'msg' => 'Booking not valid, Your next booking date is '.$user_detail->next_booking);
+                    echo json_encode($res);
+                    die;
+                }
+            }
+                DB::beginTransaction();
+                $encoded_centre = $data['centre'];
+                $decoded_centre = base64_decode($encoded_centre);
+                $explodecentre_branch = explode("_",$decoded_centre);
+                $centre_id = $explodecentre_branch[0];
+                $centre_branch_id = $explodecentre_branch[1];
+            
+                if($data['test_type'] == 'Other')
+                {
+                    if($request->hasFile('prescription'))
+                    { 
+                        $file = $request->file('prescription');
 
-                    $prescription = time().'.'.$file->getClientOriginalExtension();
+                        $prescription = time().'.'.$file->getClientOriginalExtension();
 
-                    $file->move(public_path('yes/prescription/'), $prescription);
+                        $file->move(public_path('yes/prescription/'), $prescription);
+                    }
+                    else
+                    {
+                        $prescription = '';
+                    }
                 }
                 else
                 {
                     $prescription = '';
                 }
-            }
-            else
-            {
-                $prescription = '';
-            }
-            $availableFieldWorker = DB::table('users')->where('user_type',4)->where('zip',$user_detail->zip)->where('status',1)
-            ->whereNotIn('id', function ($query) use ($booking_date, $booking_time) {
-                $query->select('field_worker_id')
-                      ->from('bookings')
-                      ->whereDate('booking_date', $booking_date)
-                      ->whereTime('booking_time', $booking_time)
-                      ->whereIn('booking_status', ['Pending', 'Confirmed', 'Processing']);
-            })
-            ->first();
-
+                $availableFieldWorker = DB::table('users')->where('user_type',4)->where('zip',$user_detail->zip)->where('status',1)
+                ->whereNotIn('id', function ($query) use ($booking_date, $booking_time) {
+                    $query->select('field_worker_id')
+                        ->from('bookings')
+                        ->whereDate('booking_date', $booking_date)
+                        ->whereTime('booking_time', $booking_time)
+                        ->whereIn('booking_status', ['Pending', 'Confirmed', 'Processing']);
+                })
+                ->first();
                 $centre_detail = DB::table('diagnostic_centre')->where('id', $centre_id)->first();
                 $email = $centre_detail->email;
-                $centre_name = $centre_detail->centre_name;
                 $centre_code = $centre_detail->centre_code;
                 $centre_email = $centre_detail->email;
                 if($data['visit_type'] == 'Home')
@@ -758,13 +764,35 @@ class RazorpayPaymentController extends Controller
                 }
                 // check booking for user
                 $check_previous_booking = DB::table('bookings')->where('member_id', $user_detail->id)->first();
-                if($check_previous_booking)
+                if($package_detail->description == 'anual-health-care')
                 {
-                    $test_name = 'Blood sugar, Weight, BP';
+                    if($check_previous_booking)
+                    {
+                        $test_name = 'Thyroid profile, CBC, Random Blood sugar, Urine complete, BP , weight';
+                    }
+                    else
+                    {
+                        $test_name = 'CBC, Random Blood sugar, Urine complete. BP, weight';
+                    }
+                    $next_booking_date = date('Y-m-d', strtotime('+3 months'));
+                }
+                elseif($package_detail->description == 'diabetic-care')
+                {
+                    if($check_previous_booking)
+                    {
+                        $test_name = 'Blood sugar, Weight, BP';
+                    }
+                    else
+                    {
+                        $test_name = 'HbA1c, CBC, Blood sugar, Creatinine, weight, BP';
+                    }
+                    $next_booking_date = date('Y-m-d', strtotime('+1 months'));
+
                 }
                 else
                 {
-                    $test_name = 'HbA1c, CBC, Blood sugar, Creatinine, weight, BP';
+                    $test_name = 'As mention in prescription';
+                    $next_booking_date = date('Y-m-d');
                 }
                 $booking_no = 'BOK'.rand(1000000,9999999);
                 $postdata = array(
@@ -795,11 +823,18 @@ class RazorpayPaymentController extends Controller
                 $savebooking = DB::table('bookings')->insertGetId($postdata);
                 if($savebooking)
                 {
+                    DB::table('users')
+                    ->where('id',$user_detail->id)
+                    ->update(
+                        [
+                            'next_booking' =>$next_booking_date,
+                            'updated_at' => date('Y-m-d H:i:s')
+                        ]
+                    );
                     if($data['visit_type'] != 'Home')
                     {
-                        $package_detail = DB::table('members_package')->where('id', $user_detail->package_id)->first();
+                        save_settlements('booking',$savebooking,$centre_id);
                         $centre_branch_detail = DB::table('centre_branch')->where('id', $centre_branch_id)->first();
-
                         $bookingData = [
                             'id' => $booking_no,
                             'member_name' => $data['member_name'],

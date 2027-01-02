@@ -102,10 +102,29 @@
                                 <input type="email" name="email" value="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
                                 <p class="help-block text-danger error-email"></p>
                             </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">केंद्र का प्रकार</label>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Centre Type</label>
+                                    <select name="centre_type" id="centre_type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange bg-white text-sm">
+                                        <option value="Medical store">Medical store</option>
+                                        <option value="Diagnostic centre">Diagnostic centre</option>
+                                        <option value="Doctor clinic">Doctor clinic</option>
+                                        <option value="Hospital">Hospital</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">सेवा का प्रकार</label>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Service Type</label>
+                                    <select name="service_type" id="service_type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange bg-white text-sm" onchange="set_collection(this.value);">
+                                        <option value="Home">Home Visit</option>
+                                        <option value="Centre">Centre Visit</option>
+                                        <option value="Both">Both</option>
+                                    </select>
+                                </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">होम विज़िट शुल्क*</label>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Home Visit Charge*</label>
-                                <input type="number" name="collection_charge" min="0" value="0" placeholder="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
+                                <input type="number" name="collection_charge" id="collection_charge" min="0" value="0" placeholder="0" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
                                 <p class="help-block text-danger error-collection_charge"></p>
                             </div>
                         </div>
@@ -148,25 +167,6 @@
                                     <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode*</label>
                                     <input type="text" name="pincode" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
                                     <p class="help-block text-danger error-pincode"></p>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">केंद्र का प्रकार</label>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Centre Type</label>
-                                    <select name="centre_type" id="centre_type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange bg-white text-sm">
-                                        <option value="Medical store">Medical store</option>
-                                        <option value="Diagnostic centre">Diagnostic centre</option>
-                                        <option value="Doctor clinic">Doctor clinic</option>
-                                        <option value="Hospital">Hospital</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">सेवा का प्रकार</label>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Service Type</label>
-                                    <select name="service_type" id="service_type" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange bg-white text-sm">
-                                        <option value="Home">Home Visit</option>
-                                        <option value="Centre">Centre Visit</option>
-                                        <option value="Both">Both</option>
-                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -258,5 +258,12 @@
             }
 
             window.open(url, '_blank');
+        }
+        function set_collection(val) {
+            if (val == 'Centre') {
+                $("#collection_charge").prop('disabled', true).val(0);
+            } else {
+                $("#collection_charge").prop('disabled', false).val(0);
+            }
         }
     </script>

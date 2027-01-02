@@ -10,6 +10,10 @@ $('body').on('click', '#rzp-centre-member', function(e) {
         'gender',
         'password',
         'agree',
+        'address',
+        'city',
+        'state',
+        'pincode',
         'terms',
         'confirm_password'
     ];

@@ -85,8 +85,10 @@
                     </div>
                     <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap leading-tight">
                         <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-subtle-pulse shrink-0"></span>
-                        <span id="memberMetaSubText" class="truncate">ID: {{ Session::get('user_phone') }} • {{ $user_pacakge_plan->city }} ({{ $user_pacakge_plan->state }}) • Next Checkup: 
-                            @php if($next_bookings){ echo date("M Y", strtotime($next_bookings->booking_date)); } else { echo 'NA'; } @endphp </span>
+                        <span id="memberMetaSubText" class="truncate">ID: {{ Session::get('user_phone') }}
+                            @if($user_pacakge_plan->description == 'diabetic-care' || $user_pacakge_plan->description == 'anual-health-care')• Next Checkup: {{ date('d M Y', strtotime($user_detail->next_booking)) }}
+                             </span>
+                            @endif
                     </p>
                 </div>
             </div>
@@ -367,8 +369,13 @@
                             </label>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                @if($user_pacakge_plan->description == 'diabetic-care' || $user_pacakge_plan->description == 'anual-health-care')
+                                <?php $package_disable = ''; $package_checked = 'checked'; $other_package_checked = ''; ?>
+                                @else
+                                <?php $package_disable = 'disabled'; $package_checked = ''; $other_package_checked = 'checked'; ?>
+                                @endif
                                 <label class="flex items-center p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white cursor-pointer transition-all" onclick="show_hide_prescription('package');">
-                                    <input type="radio" name="test_type" value="Package" checked class="accent-brand-green mr-3">
+                                    <input type="radio" name="test_type" value="Package" {{ $package_disable }} {{ $package_checked }} class="accent-brand-green mr-3">
                                     <div>
                                         <p class="text-xs font-bold text-slate-800" data-lang="hi">पैकेज जांच (Package)</p>
                                         <p class="text-xs font-bold text-slate-800 hide-lang opacity-0" data-lang="en">Package Test</p>
@@ -377,7 +384,7 @@
                                     </div>
                                 </label>
                                 <label class="flex items-center p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white cursor-pointer transition-all" onclick="show_hide_prescription('other');">
-                                    <input type="radio" name="test_type" value="Other" class="accent-brand-green mr-3">
+                                    <input type="radio" name="test_type" value="Other" class="accent-brand-green mr-3" {{ $other_package_checked }}>
                                     <div>
                                         <p class="text-xs font-bold text-slate-800" data-lang="hi">अन्य जांच (Other)</p>
                                         <p class="text-xs font-bold text-slate-800 hide-lang opacity-0" data-lang="en">Other / Custom Test</p>
@@ -453,6 +460,7 @@
                             </div>
                         </div>
                             <p id="collection_charge" style="color:red;"></p>
+                            <p id="centre_address" style="color:green;"></p>
                             <p id="centre_error" style="color:red;"></p>
 
                         <div class="pt-4">
@@ -960,7 +968,7 @@
                 if(res.length > 0)
                 {
                     $.each(res, function(key,val) {
-                        html += `<option value="`+val.c_id+`" data-charge="`+val.collection_charge+`">`+val.centre_name+`</option>`;
+                        html += `<option value="`+val.c_id+`" data-address="`+val.address+`" data-charge="`+val.collection_charge+`">`+val.centre_name+`</option>`;
                     });
                 }
                 else
@@ -969,6 +977,7 @@
                 }
                 $("#centre_list").html(html);
                 $("#collection_charge").html('');
+                $("#centre_address").html('');
 
              }
           });
@@ -977,7 +986,8 @@
         {
             let visitType = $('input[name="visit_type"]:checked').val();
             var charge = $('#centre_list').find(':selected').data('charge');
-            if(visitType == 'Home')
+            var centre_address = $('#centre_list').find(':selected').data('address');
+            if(visitType == 'Home' && charge != 0)
             {
             var html = `<span style="font-weight: bold;">Note</span>: A sample collection fee of ₹`+charge+` is applicable.`;
             }
@@ -993,6 +1003,8 @@
             {
                 $("#collection_charge").html(html);
             }
+            $("#centre_address").html('Centre address: '+centre_address);
+
         }
        function show_hide_label(type)
        {
@@ -1005,8 +1017,10 @@
                 set_collection_charge();
             }
             $("#centre_type").val('');
-            $("#centre_list").val('').data('charge','NA');
             $("#centre_error").html('');
+            $("#centre_address").html('');
+            $("#centre_list").html('<option value="" data-charge="NA">Select centre</option>');
+
        }
         function show_hide_prescription(type)
        {

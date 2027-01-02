@@ -522,7 +522,8 @@ class Maincontroller extends Controller
                 'users.id',
                 'users.city',
                 'users.state',
-                'members_package.name as membership_name'
+                'members_package.name as membership_name',
+                'members_package.description'
             )
             ->where('users.status', 1)
             ->where('users.id', Session::get('user_id'))
@@ -556,8 +557,6 @@ class Maincontroller extends Controller
             $bookings = DB::table('bookings')->select('*')->where('member_id',Session::get('user_id'))->orderBy('id','desc')->get();
             $user_member = DB::table('users')->select('id','fname','phone','email','gender','address','flat','area','landmark','city','state','zip','created_at')->where('status',1)->where('registered_by',Session::get('user_id'))->get();
 
-            $next_bookings = DB::table('bookings')->select('booking_date')->where('member_id',Session::get('user_id'))->orderBy('id','desc')->first();
-
             $family_members = DB::table('family_members')->select('*')->where('user_id',Session::get('user_id'))->get();
 
             $user_payment = DB::table('purchased_package')
@@ -568,7 +567,6 @@ class Maincontroller extends Controller
                 'member_package' => $package,
                 'user_member'=>$user_member,
                 'bookings'=>$bookings,
-                'next_bookings'=>$next_bookings,
                 'user_detail'=>$user_detail,
                 'address_detail'=>$address_detail,
                 'vitals_log'=>$vitals_log,
@@ -1207,6 +1205,16 @@ class Maincontroller extends Controller
         $type = $request->centre_type;
         $visit_type = $request->visit_type;
         $zip = Session::get('user_zip');
+        // $centre_list = DB::table('diagnostic_centre')
+        // ->join('centre_branch', 'diagnostic_centre.id', '=', 'centre_branch.centre_id')
+        // ->where('diagnostic_centre.type', $type)
+        // ->whereIn('diagnostic_centre.service_type', [$visit_type, 'Both'])
+        // ->where('centre_branch.zip', $zip)
+        // ->where('diagnostic_centre.status', 'Active')
+        // ->where('centre_branch.status', 'Active')
+        // ->select('diagnostic_centre.id','centre_branch.branch_name as centre_name','diagnostic_centre.collection_charge',DB::raw("TO_BASE64(CONCAT(diagnostic_centre.id, '_', centre_branch.id)) as c_id"))
+        // ->distinct()
+        // ->get();
         $centre_list = DB::table('diagnostic_centre')
         ->join('centre_branch', 'diagnostic_centre.id', '=', 'centre_branch.centre_id')
         ->where('diagnostic_centre.type', $type)
@@ -1214,7 +1222,29 @@ class Maincontroller extends Controller
         ->where('centre_branch.zip', $zip)
         ->where('diagnostic_centre.status', 'Active')
         ->where('centre_branch.status', 'Active')
-        ->select('diagnostic_centre.id','centre_branch.branch_name as centre_name','diagnostic_centre.collection_charge',DB::raw("TO_BASE64(CONCAT(diagnostic_centre.id, '_', centre_branch.id)) as c_id"))
+        ->select(
+            'diagnostic_centre.id',
+            'centre_branch.branch_name as centre_name',
+            'diagnostic_centre.collection_charge',
+
+            DB::raw("
+                TRIM(
+                    CONCAT_WS(', ',
+                        NULLIF(TRIM(centre_branch.address), ''),
+                        NULLIF(TRIM(centre_branch.city), ''),
+                        NULLIF(TRIM(centre_branch.state), ''),
+                        NULLIF(TRIM(centre_branch.landmark), ''),
+                        NULLIF(TRIM(centre_branch.zip), '')
+                    )
+                ) AS address
+            "),
+
+            DB::raw("
+                TO_BASE64(
+                    CONCAT(diagnostic_centre.id, '_', centre_branch.id)
+                ) AS c_id
+            ")
+        )
         ->distinct()
         ->get();
         return $centre_list;
@@ -1273,7 +1303,14 @@ class Maincontroller extends Controller
                     {
                         $registration_copy = '';
                     }
-
+                    if($data['service_type'] == 'Centre')
+                    {
+                        $collection_charge = 0;
+                    }
+                    else
+                    {
+                        $collection_charge = $data['collection_charge'];
+                    }
                     $savecentre = DB::table('diagnostic_centre')->insertGetId(
                         [
                         'centre_name' => $data['centre_name'],
@@ -1285,7 +1322,7 @@ class Maincontroller extends Controller
                         'address' => $data['address'],
                         'city' => $data['city'],
                         'state' => $data['state'],
-                        'collection_charge' => $data['collection_charge'],
+                        'collection_charge' => $collection_charge,
                         'status' => 'Inactive',
                         'is_verify' => 'Pending',
                         'type' => $data['centre_type'],

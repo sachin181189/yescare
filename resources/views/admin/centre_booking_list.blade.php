@@ -341,8 +341,7 @@
                     <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[10px] tracking-wider border-b border-slate-200/80">
                         <tr>
                             <th class="p-4">Booking ID</th>
-                            <th class="p-4">Patient Name & Demographics</th>
-                            <th class="p-4">Test Package & Diagnostics</th>
+                            <th class="p-4">Patient Name</th>
                             <th class="p-4">Scheduled Date & Time</th>
                             <th class="p-4">Status</th>
                             <th class="p-4">Lab Report</th>
@@ -357,11 +356,6 @@
                             </td>
                             <td class="p-4">
                                 <p class="font-bold text-slate-900 text-xs">{{ $value->member_name }}</p>
-                                <p class="text-[10px] text-slate-500 font-mono">{{ $value->member_mobile }} • {{ collect([$value->address,$value->flat,$value->area,$value->landmark,$value->city,$value->state,$value->zip])->filter(fn($item) => !empty($item))->implode(', ') }}</p>
-                            </td>
-                            <td class="p-4">
-                                <p class="font-semibold text-slate-800 max-w-xs truncate" title="${b.test_type}">{{ $value->test_type }}</p>
-                                <p class="text-[10px] text-slate-400 font-bold">{{ $value->package_name }} Included</p>
                             </td>
                             <td class="p-4">
                                 <p class="font-bold text-slate-800">{{ $value->booking_date }}</p>
@@ -391,7 +385,7 @@
                                     <span class="text-[10px] text-slate-400 font-medium">Report Pending</span>
                                 @endif
                             </td>
-                            <td class="p-4 text-right">
+                            <td class="p-4 text-center">
                                 <a href="{{ url('centre/booking-detail') }}/{{ $value->id }}" class="px-3 py-1.5 bg-brand-green text-white hover:bg-brand-green-hover rounded-lg text-[11px] font-bold transition-all shadow-xs inline-flex items-center gap-1">
                                     <i class="fas fa-eye text-[10px]"></i> View
                                 </a>

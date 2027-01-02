@@ -328,13 +328,6 @@ i.fa.fa-toggle-off {
                         </select>
                     </div>
                     <div>
-                        <select id="filterPayment" name="payment_method" class="admin-filter-control cursor-pointer">
-                            <option value="">All Payment Modes</option>
-                            <option value="Online">Online (UPI / Cards)</option>
-                            <option value="Cash">Cash (COD)</option>
-                        </select>
-                    </div>
-                    <div>
                         <select id="filterStatus" name="status" class="admin-filter-control cursor-pointer">
                             <option value="">Status: All</option>
                             <option value="1">Active</option>

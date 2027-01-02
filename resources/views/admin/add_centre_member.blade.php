@@ -249,7 +249,7 @@
 i.fa.fa-toggle-off {
     color: red;
 }
-.error
+.error,.text-danger
 {
     color:red;
 }
@@ -374,8 +374,7 @@ i.fa.fa-toggle-off {
     <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
-            <span data-lang="hi">पैकेज चुनें (Select Package)*</span>
-            <span data-lang="en" class="hide-lang opacity-0">Select Package*</span>
+            <span  class="">Select Package*</span>
         </h3>
 
         <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green bg-white transition-all text-sm"
@@ -396,14 +395,12 @@ i.fa.fa-toggle-off {
     <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
-            <span data-lang="hi">व्यक्तिगत जानकारी (Personal Information)</span>
-            <span data-lang="en" class="hide-lang opacity-0">Personal Information</span>
+            <span  class="">Personal Information</span>
         </h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">मोबाइल नंबर*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Mobile Number*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Mobile Number*</label>
                 <input type="tel" id="mobile" name="phone"
                        inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
@@ -412,8 +409,7 @@ i.fa.fa-toggle-off {
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पूरा नाम*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Full Name*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Full Name*</label>
                 <input type="text" name="fname"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                        required>
@@ -421,15 +417,13 @@ i.fa.fa-toggle-off {
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">ईमेल पता</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Email Address</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Email Address</label>
                 <input type="email" name="email"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">लिंग (Gender)*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Gender*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Gender*</label>
                 <select name="gender"
                         class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green bg-white text-sm"
                         required>
@@ -441,8 +435,7 @@ i.fa.fa-toggle-off {
                 <p class="help-block text-danger error-gender"></p>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">उम्र</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Age</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Age</label>
                 <input type="number" name="age"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
             </div>
@@ -454,18 +447,14 @@ i.fa.fa-toggle-off {
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
 
-            <span data-lang="hi">परिवार के सदस्यों की जानकारी</span>
-            <span data-lang="en" class="hide-lang opacity-0">Family Information</span>
+            <span  class="">Family Information</span>
 
             <span id="familyMemberCount" class="px-2 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-bold">
                 0 Member
             </span>
         </h3>
 
-        <p class="text-sm text-slate-600" data-lang="hi">
-            अपने परिवार के अन्य सदस्यों का नाम, उम्र और लिंग जोड़ें। यह जानकारी देना वैकल्पिक है।
-        </p>
-        <p class="text-sm text-slate-600 hide-lang opacity-0" data-lang="en">
+        <p class="text-sm text-slate-600 " >
             Add the name, age and gender of your family members. This information is optional.
         </p>
 
@@ -474,8 +463,7 @@ i.fa.fa-toggle-off {
         <button type="button" id="addFamilyMember"
                 class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-brand-green text-brand-green font-bold text-sm hover:bg-brand-green/5 transition-all">
             <span>+</span>
-            <span data-lang="hi">परिवार का सदस्य जोड़ें</span>
-            <span data-lang="en" class="hide-lang opacity-0">Add Family Member</span>
+            <span  class="">Add Family Member</span>
         </button>
     </div>
 
@@ -483,50 +471,40 @@ i.fa.fa-toggle-off {
         <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
-            <span data-lang="hi">पता संबंधी जानकारी (Address Information)</span>
-            <span data-lang="en" class="hide-lang opacity-0">Address Information</span>
+            <span  class="">Address Information</span>
         </h3>
         <div class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पता*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Address*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Address*</label>
                 <textarea name="address" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required></textarea>
                 <p class="help-block text-danger error-address"></p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-1 gap-2">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">फ्लैट/मकान नंबर</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Flat/House No</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >Flat/House No</label>
                     <input type="text" name="flat" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
-                    <p class="help-block text-danger error-city"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">क्षेत्र</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Area</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >Area</label>
                     <input type="text" name="area" value="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
-                    <p class="help-block text-danger error-state"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">शहर / ज़िला*</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">City*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >City*</label>
                     <input type="text" name="city" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
                     <p class="help-block text-danger error-city"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">राज्य*</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">State*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >State*</label>
                     <input type="text" name="state" value="" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
                     <p class="help-block text-danger error-state"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पिनकोड*</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Pincode*</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >Pincode*</label>
                     <input type="text" name="pincode" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm" required>
                     <p class="help-block text-danger error-pincode"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">लैंडमार्क</label>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Landmark</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1 " >Landmark</label>
                     <input type="text" name="landmark" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-orange/40 focus:border-brand-orange text-sm">
                 </div>
             </div>
@@ -537,29 +515,25 @@ i.fa.fa-toggle-off {
     <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
-            <span data-lang="hi">चिकित्सा संबंधी जानकारी (Medical Information)</span>
-            <span data-lang="en" class="hide-lang opacity-0">Medical Information</span>
+            <span  class="">Medical Information</span>
         </h3>
 
         <div class="space-y-4">
             <div class="duration_of_diabetes d-none">
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">आपको शुगर कब से है?</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Since when do you have diabetes?</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Since when do you have diabetes?</label>
                 <input type="text" name="duration_of_diabetes"
                        placeholder="e.g. 2 years / 6 months"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">कोई अन्य बीमारी?</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Any other illness?</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Any other illness?</label>
                 <input type="text" name="other_medical_conditions"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">कोई एलर्जी?</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Any allergies?</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Any allergies?</label>
                 <input type="text" name="have_any_allergies"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm">
             </div>
@@ -570,14 +544,12 @@ i.fa.fa-toggle-off {
     <div class="space-y-4">
         <h3 class="text-base font-bold text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-brand-green text-white text-xs flex items-center justify-center"><i class="fa fa-arrow-right"></i></span>
-            <span data-lang="hi">सुरक्षा (Security)</span>
-            <span data-lang="en" class="hide-lang opacity-0">Security</span>
+            <span  class="">Security</span>
         </h3>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पासवर्ड*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Password*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Password*</label>
                 <input type="password" name="password"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                        required>
@@ -585,8 +557,7 @@ i.fa.fa-toggle-off {
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1" data-lang="hi">पासवर्ड की पुष्टि करें*</label>
-                <label class="block text-xs font-semibold text-slate-700 mb-1 hide-lang opacity-0" data-lang="en">Confirm Password*</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1 " >Confirm Password*</label>
                 <input type="password" name="confirm_password"
                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-green/40 focus:border-brand-green text-sm"
                        required>
@@ -599,8 +570,7 @@ i.fa.fa-toggle-off {
                     <div class="flex items-start gap-2" style="margin-bottom: 5px;">
                         <input type="checkbox" name="agree" value="1" id="privacy-mb" class="mt-1 accent-brand-orange rounded cursor-pointer" required>
                         <label for="privacy-mb" class="text-xs text-slate-600 cursor-pointer">
-                            <span data-lang="hi">मैंने <a href="{{ url('privacy-policy') }}" target="_blank" class="text-brand-orange font-bold hover:underline">गोपनीयता नीति (Privacy Policy)</a> पढ़ ली है और मैं सहमत हूँ।</span>
-                            <span data-lang="en" class="hide-lang opacity-0">I have read and agree to the <a href="{{ url('privacy-policy') }}" target="_blank" class="text-brand-orange font-bold hover:underline">Privacy Policy</a>.</span>
+                            <span  class="">I have read and agree to the <a href="{{ url('privacy-policy') }}" target="_blank" class="text-brand-orange font-bold hover:underline">Privacy Policy</a>.</span>
                         </label>
                     </div>
                     <p class="help-block text-danger error-agree"></p>
@@ -608,8 +578,7 @@ i.fa.fa-toggle-off {
                         <input type="checkbox" name="terms" value="1" id="terms-mb" class="mt-1 accent-brand-orange rounded cursor-pointer" required>
 
                         <label class="text-xs text-slate-600 cursor-pointer">
-                            <span data-lang="hi">मैंने <a class="text-brand-orange font-bold hover:underline" onclick="gototerms();" style="cursor:pointer;">नियम और शर्तें (Terms & Conditions)</a> पढ़ ली है और मैं सहमत हूँ।</span>
-                            <span data-lang="en" class="hide-lang opacity-0">I have read and agree to the <a class="text-brand-orange font-bold hover:underline" onclick="gototerms();" style="cursor:pointer;">Terms & Conditions</a>.</span>
+                            <span  class="">I have read and agree to the <a class="text-brand-orange font-bold hover:underline" onclick="gototerms();" style="cursor:pointer;">Terms & Conditions</a>.</span>
                         </label>
                     </div>
                     <p class="help-block text-danger error-terms"></p>
@@ -618,7 +587,7 @@ i.fa.fa-toggle-off {
     <button type="submit" id="rzp-centre-member"
             class="w-full bg-brand-green text-white font-bold text-base py-4 rounded-full hover:bg-brand-green-hover shadow-glow-green hover:scale-[0.99] active:scale-95 transition-all">
         <span data-lang="hi">अभी पंजीकरण करें (Register Now)</span>
-        <span data-lang="en" class="hide-lang opacity-0">Register Now</span>
+        <span  class="">Register Now</span>
     </button>
 </form>
             </div>
@@ -705,7 +674,7 @@ $(document).ready(function () {
 function show_hide_family_member_div()
 {
     var package_desc = $('#package').find(':selected').data('desc');
-    if(package_desc == 'bachat-card')
+    if(package_desc == 'bachat-card' || package_desc == 'anual-health-care')
     {
         $('#familyMembers').html('');
         $(".familymemberdiv").removeClass('d-none');

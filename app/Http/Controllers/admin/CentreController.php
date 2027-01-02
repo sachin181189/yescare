@@ -18,6 +18,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
+use Carbon\Carbon;
 
 class CentreController extends Controller
 {
@@ -132,7 +133,6 @@ class CentreController extends Controller
     {
         $centre_id = Session::get('centre_id');
         $plan = request()->query('plan');
-        $payment_method = request()->query('payment_method');
         $status = request()->query('status');
         $member = DB::table('users')
         ->leftJoin('purchased_package', 'users.id', '=', 'purchased_package.user_id')
@@ -144,12 +144,6 @@ class CentreController extends Controller
         ->when(!empty($plan), function ($query) use ($plan) {
             $query->where('members_package.id', $plan);
         })
-
-        // Filter by payment method
-        ->when(!empty($payment_method), function ($query) use ($payment_method) {
-            $query->where('purchased_package.payment_method', $payment_method);
-        })
-
         // Filter by status
         ->when(!empty($status), function ($query) use ($status) {
             $query->where('users.status', $status);
@@ -263,11 +257,12 @@ class CentreController extends Controller
         $date = request()->get('date');
         $member_id = request()->get('member_id');
         $status = request()->get('status');
+        $centre_id = Session::get('centre_id');
         $booking = DB::table('bookings')
         ->leftJoin('users', 'bookings.member_id', '=', 'users.id')
         ->leftJoin('purchased_package', 'users.id', '=', 'purchased_package.user_id')
         ->leftJoin('members_package', 'purchased_package.package_id', '=', 'members_package.id')
-
+        ->where('bookings.centre_id',$centre_id)
         ->when(!empty($date), function ($query) use ($date) {
             $query->whereDate('bookings.booking_date', $date);
         })
@@ -292,10 +287,15 @@ class CentreController extends Controller
             'members_package.name as package_name'
         )
         ->get();
-        $healthworker = DB::table('users')->where('user_type',2)->select()
-        ->get();
-        $member_list = DB::table('users')->where('user_type',3)->select()
-        ->get();
+        $member_list = DB::table('users')
+            ->where('users.user_type', 3)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('bookings')
+                    ->whereColumn('bookings.member_id', 'users.id');
+            })
+            ->select('users.*')
+            ->get();
         
         return view('admin/centre_booking_list')->with('booking', $booking)->with('member_list', $member_list);
     }
@@ -1088,44 +1088,62 @@ class CentreController extends Controller
         $data = $request->input();
         if($request->hasFile('report_file'))
         { 
-            $file = $request->file('report_file');
-
-            $report_file = time().'.'.$file->getClientOriginalExtension();
-
-            $file->move(public_path('yes/report_file/'), $report_file);
-
-            $upload_report = DB::table('bookings')
-            ->where('id',$data['booking_id'])
-            ->update(
-                [
-                    'report_file' => $report_file,
-                    'updated_at' => date('Y-m-d H:i:s')
-                ]
-            );
-            if($upload_report)
+            $booking_data = DB::table('bookings')->select('booking_date','booking_time')->where('id',$data['booking_id'])->first();
+            if ($booking_data) 
             {
-                $change_settlement_status = DB::table('centre_settlement_collection')
-                ->where('source_id',$data['booking_id'])
-                ->update(
-                    [
-                        'status' => 'Clear',
-                        'updated_at' => date('Y-m-d H:i:s')
-                    ]
+                $booking_datetime = Carbon::parse(
+                    $booking_data->booking_date . ' ' . $booking_data->booking_time
                 );
-                if($change_settlement_status)
+                if (Carbon::now()->greaterThan($booking_datetime)) 
                 {
-                    DB::commit();
-                    $res = array('status' => true , 'msg' => 'Report uploaded.');
-                    echo json_encode($res);
-                }
-                else
+                    $file = $request->file('report_file');
+                    $report_file = time().'.'.$file->getClientOriginalExtension();
+                    $file->move(public_path('yes/report_file/'), $report_file);
+                    $upload_report = DB::table('bookings')
+                    ->where('id',$data['booking_id'])
+                    ->update(
+                        [
+                            'report_file' => $report_file,
+                            'updated_at' => date('Y-m-d H:i:s')
+                        ]
+                    );
+                    if($upload_report)
+                    {
+                        $change_settlement_status = DB::table('centre_settlement_collection')
+                        ->where('source_id',$data['booking_id'])
+                        ->update(
+                            [
+                                'status' => 'Clear',
+                                'updated_at' => date('Y-m-d H:i:s')
+                            ]
+                        );
+                        if($change_settlement_status)
+                        {
+                            DB::commit();
+                            $res = array('status' => true , 'msg' => 'Report uploaded.');
+                            echo json_encode($res);
+                        }
+                        else
+                        {
+                            DB::rollBack();
+                            $res = array('status' => false , 'msg' => 'Unable to upload report.');
+                            echo json_encode($res);
+                        }
+                    }  
+                } 
+                else 
                 {
                     DB::rollBack();
-                    $res = array('status' => false , 'msg' => 'Unable to upload report.');
+                    $res = array('status' => false , 'msg' => 'Report upload is not allowed before the booking time.');
                     echo json_encode($res);
                 }
             }
-
+            else
+            {
+                    DB::rollBack();
+                    $res = array('status' => false , 'msg' => 'Invalid booking.');
+                    echo json_encode($res);
+            }
         }
         else
         {

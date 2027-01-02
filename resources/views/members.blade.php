@@ -399,7 +399,7 @@ $(document).ready(function () {
 function show_hide_family_member_div()
 {
     var package_desc = $('#package').find(':selected').data('desc');
-    if(package_desc == 'bachat-card')
+    if(package_desc == 'bachat-card' || package_desc == 'anual-health-care')
     {
         $('#familyMembers').html('');
         $(".familymemberdiv").removeClass('d-none');
